@@ -1,4 +1,4 @@
-"""Unit tests for perception: letterbox, NMS, tiling, tracker, dedupe, detectors, video, VTT."""
+"""Unit tests for perception: letterbox, NMS, tiling, tracker, spatial dedupe, detectors, video, VTT."""
 
 from __future__ import annotations
 
@@ -67,12 +67,8 @@ class TestPerceptionPrimitives(unittest.TestCase):
         tiles = slice_tiles(img, tile_size=320, overlap=0.2)
         self.assertGreaterEqual(len(tiles), 4)
 
-        det_a = RawDetection(
-            class_name="person", confidence=0.85, bbox_px=(10, 10, 30, 30), frame_index=0
-        )
-        det_b = RawDetection(
-            class_name="person", confidence=0.70, bbox_px=(12, 11, 31, 31), frame_index=0
-        )
+        det_a = RawDetection(class_name="person", confidence=0.85, bbox_px=(10, 10, 30, 30), frame_index=0)
+        det_b = RawDetection(class_name="person", confidence=0.70, bbox_px=(12, 11, 31, 31), frame_index=0)
         merged = merge_tile_detections([([det_a], 100, 50), ([det_b], 100, 50)], iou_threshold=0.45)
         self.assertEqual(len(merged), 1)
         self.assertEqual(merged[0].bbox_px, (110.0, 60.0, 130.0, 80.0))
@@ -80,24 +76,10 @@ class TestPerceptionPrimitives(unittest.TestCase):
     def test_iou_tracker_persists_ids(self) -> None:
         tracker = IoUTracker(iou_threshold=0.25, max_missed_frames=3)
         f0 = tracker.update(
-            [
-                RawDetection(
-                    class_name="vehicle",
-                    confidence=0.8,
-                    bbox_px=(100, 100, 140, 140),
-                    frame_index=0,
-                )
-            ]
+            [RawDetection(class_name="vehicle", confidence=0.8, bbox_px=(100, 100, 140, 140), frame_index=0)]
         )
         f1 = tracker.update(
-            [
-                RawDetection(
-                    class_name="vehicle",
-                    confidence=0.82,
-                    bbox_px=(104, 102, 144, 142),
-                    frame_index=1,
-                )
-            ]
+            [RawDetection(class_name="vehicle", confidence=0.82, bbox_px=(104, 102, 144, 142), frame_index=1)]
         )
         self.assertEqual(len(f0), 1)
         self.assertEqual(len(f1), 1)
@@ -136,9 +118,7 @@ class TestPerceptionPrimitives(unittest.TestCase):
                 georef=GeorefMetadata(altitude_agl_m=90.0, pose_id="pose-0000"),
             )
         )
-        merged = deduplicate_georef_detections(
-            dets, radius_by_class_m={"person": 6.0, "vehicle": 8.0}
-        )
+        merged = deduplicate_georef_detections(dets, radius_by_class_m={"person": 6.0, "vehicle": 8.0})
         persons = [d for d in merged if d.class_name == "person"]
         vehicles = [d for d in merged if d.class_name == "vehicle"]
         self.assertEqual(len(persons), 1)
@@ -210,15 +190,12 @@ class TestPerceptionPrimitives(unittest.TestCase):
             {
                 "detections": [
                     {"class": "person", "confidence": 0.9, "box_2d": [100, 100, 200, 200]},
-                    # Out of bounds
-                    {"class": "person", "confidence": 0.9, "box_2d": [1200, 1200, 1400, 1400]},
+                    {"class": "person", "confidence": 0.9, "box_2d": [1200, 1200, 1400, 1400]},  # OOB
                     {"class": "unknown_thing", "confidence": 0.9, "box_2d": [10, 10, 50, 50]},
                 ]
             }
         )
-        parsed = parse_gemini_detection_json(
-            raw_json, img_width_px=640, img_height_px=360, frame_index=0
-        )
+        parsed = parse_gemini_detection_json(raw_json, img_width_px=640, img_height_px=360, frame_index=0)
         self.assertEqual(len(parsed), 1)
         self.assertEqual(parsed[0].class_name, "person")
 

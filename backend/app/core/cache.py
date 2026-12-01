@@ -30,7 +30,7 @@ class ProvenanceRecord(StrictModel):
 
 def compute_content_hash(payload: dict[str, Any], length: int = 16) -> str:
     """Compute a deterministic hex SHA-256 prefix over canonical JSON."""
-    encoded = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
+    encoded = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
     return hashlib.sha256(encoded).hexdigest()[:length]
 
 

@@ -1,6 +1,6 @@
 # Deploying Floodline to Google Cloud Run
 
-Floodline deploys as a single stateless container serving both the FastAPI API and the same-origin static frontend. Run results are keyed by content hash so any Cloud Run instance can serve any request without shared local disk.
+Floodline deploys directly from source using **Google Cloud Run Buildpacks** (`Procfile` + `requirements.txt`), serving both the FastAPI API and the same-origin static frontend from a single stateless service. Run results are keyed by content hash so any Cloud Run instance can serve any request without shared local disk.
 
 ## Prerequisites
 
@@ -15,18 +15,15 @@ gcloud services enable \
   secretmanager.googleapis.com
 ```
 
-- An Artifact Registry Docker repository (one-time setup):
+Cloud Run `--source .` automatically invokes Google Cloud Buildpacks, detects Python from `requirements.txt`, and uses the `web` entrypoint declared in `Procfile`:
 
-```bash
-gcloud artifacts repositories create floodline \
-  --repository-format=docker \
-  --location="${GCP_REGION:-asia-south1}" \
-  --description="Floodline container images"
+```text
+web: uvicorn backend.app.main:app --host 0.0.0.0 --port ${PORT:-8080}
 ```
 
 ## IAM & Secret Manager Setup
 
-Never commit API keys or bake them into container images. Store `GEMINI_API_KEY` in Google Cloud Secret Manager and grant the Cloud Run runtime service account least-privilege access (`roles/secretmanager.secretAccessor`).
+Never commit API keys or bake them into build artifacts. Store `GEMINI_API_KEY` in Google Cloud Secret Manager and grant the Cloud Run runtime service account least-privilege access (`roles/secretmanager.secretAccessor`).
 
 1. Create the secret (pipe from stdin to avoid shell history):
 
@@ -52,9 +49,9 @@ gcloud secrets add-iam-policy-binding floodline-gemini-api-key \
 
 > **Degraded mode without a Gemini key:** If `GEMINI_API_KEY` is omitted or the secret is unavailable, Floodline still starts and runs end-to-end using deterministic geometry, flood analysis, spatial routing, and clearly labelled template rationales.
 
-## Build & Deploy
+## Build & Deploy from Source
 
-Run the scripted deployment (or `make deploy`):
+Run the scripted source deployment (or `make deploy`), which executes `gcloud run deploy --source .` with Secret Manager flags and Cloud Run resource limits:
 
 ```bash
 export GCP_PROJECT_ID="your-gcp-project-id"
@@ -62,7 +59,7 @@ export GCP_REGION="asia-south1"
 bash deploy/cloudrun.sh
 ```
 
-Alternatively, apply the declarative Knative specification (`deploy/service.yaml`) after substituting `PROJECT_ID` and `REGION`:
+Alternatively, apply the declarative Knative specification (`deploy/service.yaml`) after substituting `PROJECT_ID` and the source-built image URI:
 
 ```bash
 gcloud run services replace deploy/service.yaml \

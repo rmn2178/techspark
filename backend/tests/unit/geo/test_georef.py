@@ -101,15 +101,9 @@ class TestGeoref(unittest.TestCase):
     def test_project_unproject_round_trip_under_1e_6_m(self) -> None:
         cam = _make_camera()
         poses = [
-            _make_pose(
-                rel_alt_m=60.0, yaw_deg=0.0, pitch_deg=0.0, roll_deg=0.0, gimbal_pitch_deg=-90.0
-            ),
-            _make_pose(
-                rel_alt_m=100.0, yaw_deg=37.5, pitch_deg=5.0, roll_deg=-4.0, gimbal_pitch_deg=-70.0
-            ),
-            _make_pose(
-                rel_alt_m=120.0, yaw_deg=215.0, pitch_deg=-3.0, roll_deg=6.0, gimbal_pitch_deg=-55.0
-            ),
+            _make_pose(rel_alt_m=60.0, yaw_deg=0.0, pitch_deg=0.0, roll_deg=0.0, gimbal_pitch_deg=-90.0),
+            _make_pose(rel_alt_m=100.0, yaw_deg=37.5, pitch_deg=5.0, roll_deg=-4.0, gimbal_pitch_deg=-70.0),
+            _make_pose(rel_alt_m=120.0, yaw_deg=215.0, pitch_deg=-3.0, roll_deg=6.0, gimbal_pitch_deg=-55.0),
         ]
         pixels = [(320.0, 180.0), (120.0, 90.0), (540.0, 290.0), (60.0, 300.0)]
         for pose in poses:
@@ -126,9 +120,7 @@ class TestGeoref(unittest.TestCase):
 
     def test_distortion_round_trip(self) -> None:
         cam = _make_camera(dist=[-0.18, 0.06, 0.0015, -0.001, -0.01])
-        pose = _make_pose(
-            rel_alt_m=95.0, yaw_deg=45.0, pitch_deg=2.0, roll_deg=-2.0, gimbal_pitch_deg=-75.0
-        )
+        pose = _make_pose(rel_alt_m=95.0, yaw_deg=45.0, pitch_deg=2.0, roll_deg=-2.0, gimbal_pitch_deg=-75.0)
         ltp = LocalTangentPlane(pose.lat_deg, pose.lon_deg)
         for u, v in [(320.0, 180.0), (100.0, 80.0), (560.0, 310.0)]:
             g1 = pixel_to_ground(u, v, pose, cam)
@@ -176,9 +168,7 @@ class TestGeoref(unittest.TestCase):
     def test_sign_convention_canary(self) -> None:
         """Canary test: fails immediately if any camera/body/NED sign convention is flipped."""
         cam = _make_camera()
-        pose = _make_pose(
-            rel_alt_m=100.0, yaw_deg=0.0, pitch_deg=0.0, roll_deg=0.0, gimbal_pitch_deg=-90.0
-        )
+        pose = _make_pose(rel_alt_m=100.0, yaw_deg=0.0, pitch_deg=0.0, roll_deg=0.0, gimbal_pitch_deg=-90.0)
         # At nadir, yaw=0:
         #   increasing u_px (+x_c) -> body +Y (right) -> East (+east_m)
         #   decreasing v_px (-y_c) -> body +X (forward) -> North (+north_m)
@@ -204,9 +194,7 @@ class TestGeoref(unittest.TestCase):
         batch = pixels_to_ground_batch(uv, poses[0], cam, elevation_model=FlatGroundElevation(12.0))
         self.assertEqual(len(batch), 3)
         for i, (u, v) in enumerate(uv):
-            single = pixel_to_ground(
-                float(u), float(v), poses[0], cam, elevation_model=FlatGroundElevation(12.0)
-            )
+            single = pixel_to_ground(float(u), float(v), poses[0], cam, elevation_model=FlatGroundElevation(12.0))
             self.assertAlmostEqual(batch[i].lat_deg, single.lat_deg, places=9)
             self.assertAlmostEqual(batch[i].lon_deg, single.lon_deg, places=9)
 

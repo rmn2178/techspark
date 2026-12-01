@@ -44,9 +44,7 @@ def verify_model_checksum(path: Path, expected_sha256: str) -> str:
     """Verify a model weight file against an expected SHA-256 hex digest."""
     expected = expected_sha256.strip().lower()
     if not expected:
-        raise ModelIntegrityError(
-            "Expected SHA-256 checksum must be provided before loading weights"
-        )
+        raise ModelIntegrityError("Expected SHA-256 checksum must be provided before loading weights")
     actual = compute_file_sha256(path)
     if actual != expected:
         raise ModelIntegrityError(
@@ -90,9 +88,7 @@ class OnnxDetector:
                 providers=selected,
             )
         except Exception as exc:  # noqa: BLE001
-            raise ModelIntegrityError(
-                f"Failed to initialize ONNX session: {type(exc).__name__}"
-            ) from exc
+            raise ModelIntegrityError(f"Failed to initialize ONNX session: {type(exc).__name__}") from exc
 
         self._input_name = self._session.get_inputs()[0].name
         self._providers = selected

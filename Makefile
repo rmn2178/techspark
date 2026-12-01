@@ -2,7 +2,6 @@
 
 PYTHON ?= python3
 PORT ?= 8080
-IMAGE_NAME ?= floodline:local
 
 setup:
 	$(PYTHON) -m pip install --upgrade pip
@@ -33,7 +32,8 @@ demo:
 	uvicorn backend.app.main:app --host 0.0.0.0 --port $(PORT)
 
 build:
-	docker build -t $(IMAGE_NAME) .
+	$(PYTHON) -m compileall -q backend scripts
+	$(PYTHON) -c "from pathlib import Path; required = ['Procfile', 'requirements.txt', 'backend/app/main.py', 'backend/app/static/index.html', 'backend/app/static/app.js']; missing = [p for p in required if not Path(p).is_file()]; assert not missing, f'Missing build assets: {missing}'; print('OK: Python bytecode compiled and static/runtime assets verified.')"
 
 deploy:
 	bash deploy/cloudrun.sh

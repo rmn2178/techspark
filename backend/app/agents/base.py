@@ -1,7 +1,7 @@
 """Base agent contract and immutable AgentTraceEntry model.
 
 Inputs/Outputs: BaseAgent.run(state) executes an agent stage and appends an AgentTraceEntry.
-Conventions: Duration recorded in ms; mode explicitly states deterministic|gemini|template.
+Conventions: Duration recorded in milliseconds; mode explicitly states deterministic|gemini|template.
 """
 
 from __future__ import annotations

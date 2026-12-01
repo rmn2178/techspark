@@ -7,7 +7,7 @@ Floodline is a public, signed-out disaster assessment web application deployed o
 1. **Credentials & API Keys:** `GEMINI_API_KEY` (stored in environment or Google Cloud Secret Manager; never exposed to clients or git).
 2. **Decision Integrity:** Resource assignments, routes, and priority scores must remain deterministic and immune to prompt injection in untrusted map/facility/video metadata.
 3. **Service Availability:** Protection against oversized payloads, runaway concurrent video pipelines, and abusive request rates.
-4. **Supply Chain & Runtime Surface:** Pinned dependencies, SHA-256 verified model weights, and a non-root slim container.
+4. **Supply Chain & Runtime Surface:** Pinned dependencies, SHA-256 verified model weights, and a managed Google Cloud Run Buildpacks Python runtime with `/healthz` probes.
 
 ## Threat Matrix (SEC-1 through SEC-13)
 
@@ -24,7 +24,7 @@ Floodline is a public, signed-out disaster assessment web application deployed o
 | **SEC-9** | Arbitrary code execution / tampered weights | Zero `eval`/`exec`/`pickle` on untrusted data; ONNX weights loaded only after SHA-256 verification against `models/checksums.txt` | `scripts/fetch_model.py`, `backend/app/perception/detectors/onnx_detector.py` | `backend/tests/unit/perception/` |
 | **SEC-10** | Server-Side Request Forgery (SSRF) | No user-supplied URLs accepted anywhere in the API; outbound traffic limited to configured Google API endpoints | `backend/app/api/schemas.py`, `backend/app/agents/llm.py` | `backend/tests/security/test_paths.py` |
 | **SEC-11** | Vulnerable dependencies or unsafe Python idioms | Pinned `requirements.txt`, `bandit -r backend/app -ll`, `pip-audit`, and weekly Dependabot updates | `requirements.txt`, `.github/workflows/ci.yml`, `.github/dependabot.yml` | CI `security` job |
-| **SEC-12** | Container privilege escalation / bloated image | Multi-stage `python:3.12-slim` image, non-root `floodline` user (UID 10001), no dev/build tools in runtime stage, `/healthz` `HEALTHCHECK` | `Dockerfile` | CI `docker-build` job |
+| **SEC-12** | Runtime privilege escalation / bloated deployment surface | Google Cloud Run managed Buildpacks runtime (non-root execution, pinned `requirements.txt`, minimal `Procfile` entrypoint, no dev dependencies in production) with `/healthz` startup and liveness probes | `Procfile`, `deploy/service.yaml`, `deploy/cloudrun.sh` | `make build`, `backend/tests/integration/test_api_and_pipeline.py` |
 | **SEC-13** | Undocumented threat model | Threat -> mitigation -> file -> test mapping maintained in this document | `SECURITY.md` | `scripts/check_readme.py` |
 
 ## Dependency & Vulnerability Policy

@@ -37,13 +37,12 @@ KNOWN_ROOT_FILES = {
     "MODEL_CARD.md",
     "DATA_SOURCES.md",
     "Makefile",
-    "Dockerfile",
+    "Procfile",
     "pyproject.toml",
     "requirements.txt",
     "requirements-dev.txt",
     ".env.example",
     ".gitignore",
-    ".dockerignore",
     ".editorconfig",
 }
 

@@ -63,26 +63,9 @@ def render_sitrep_html(state: MissionState) -> str:
         f"<td>{esc(str(a.get('mobility', '')))}</td>"
         f"<td>{float(a.get('route_distance_m', 0.0)):.0f} m</td>"
         f"<td>{float(a.get('eta_min', 0.0)):.1f} min</td>"
-        f"<td>{esc(str(a.get('rationale', '')))} "
-        f"[{esc(str(a.get('rationale_source', 'template')))}]</td>"
+        f"<td>{esc(str(a.get('rationale', '')))} [{esc(str(a.get('rationale_source', 'template')))}]</td>"
         "</tr>"
         for a in data["assignments"]
-    )
-
-    mission_meta = (
-        f"<strong>Mission:</strong> {esc(data['mission_name'])} | "
-        f"<strong>Run ID:</strong> {esc(data['run_id'])} | "
-        f"<strong>Provenance:</strong> {esc(data['provenance'].upper())} | "
-        f"<strong>Detector:</strong> {esc(data['detector_backend'])}"
-    )
-    sar_meta = (
-        f"<strong>SAR Window:</strong> {esc(data['before_timestamp_utc'])} to "
-        f"{esc(data['after_timestamp_utc'])} | "
-        f"<strong>Verifier:</strong> {'PASSED' if data['verifier_passed'] else 'FAILED'}"
-    )
-    roads_summary = (
-        f"Blocked roads: {data['blocked_roads_count']} | "
-        f"Cut-off buildings: {data['cutoff_buildings_count']}"
     )
 
     return f"""<!DOCTYPE html>
@@ -96,15 +79,15 @@ def render_sitrep_html(state: MissionState) -> str:
   <main>
     <header>
       <h1>Floodline Situation Report (SITREP)</h1>
-      <p>{mission_meta}</p>
-      <p>{sar_meta}</p>
+      <p><strong>Mission:</strong> {esc(data['mission_name'])} | <strong>Run ID:</strong> {esc(data['run_id'])} | <strong>Provenance:</strong> {esc(data['provenance'].upper())} | <strong>Detector:</strong> {esc(data['detector_backend'])}</p>
+      <p><strong>SAR Window:</strong> {esc(data['before_timestamp_utc'])} to {esc(data['after_timestamp_utc'])} | <strong>Verifier:</strong> {'PASSED' if data['verifier_passed'] else 'FAILED'}</p>
     </header>
     <section aria-labelledby="sec-overview">
       <h2 id="sec-overview">Operational Summary</h2>
       <p>{esc(data['visual_summary'])}</p>
       <ul>
         <li>Flooded area (SAR inundation exposure): {data['flood_area_m2']:.1f} m&sup2;</li>
-        <li>{roads_summary}</li>
+        <li>Blocked roads: {data['blocked_roads_count']} | Cut-off buildings: {data['cutoff_buildings_count']}</li>
         <li>Merged UAV detections: {esc(str(data['detections_by_class']))}</li>
       </ul>
     </section>
@@ -123,10 +106,7 @@ def render_sitrep_html(state: MissionState) -> str:
       <h2 id="sec-plan">Resource Deployment Plan</h2>
       <table>
         <thead>
-          <tr>
-            <th>Unit</th><th>Zone</th><th>Mobility</th>
-            <th>Distance</th><th>ETA</th><th>Rationale</th>
-          </tr>
+          <tr><th>Unit</th><th>Zone</th><th>Mobility</th><th>Distance</th><th>ETA</th><th>Rationale</th></tr>
         </thead>
         <tbody>
           {plan_rows or '<tr><td colspan="6">No assignments generated.</td></tr>'}

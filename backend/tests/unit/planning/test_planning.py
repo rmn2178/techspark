@@ -93,13 +93,8 @@ class TestPlanning(unittest.TestCase):
             "features": [
                 {
                     "type": "Feature",
-                    "properties": {
-                        "id": "R1", "u": "N0", "v": "N1", "length_m": 200.0, "speed_kmh": 40.0
-                    },
-                    "geometry": {
-                        "type": "LineString",
-                        "coordinates": [[80.240, 13.005], [80.242, 13.005]],
-                    },
+                    "properties": {"id": "R1", "u": "N0", "v": "N1", "length_m": 200.0, "speed_kmh": 40.0},
+                    "geometry": {"type": "LineString", "coordinates": [[80.240, 13.005], [80.242, 13.005]]},
                 }
             ],
         }

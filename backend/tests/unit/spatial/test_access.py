@@ -19,43 +19,23 @@ def _mini_roads() -> dict:
         "features": [
             {
                 "type": "Feature",
-                "properties": {
-                    "id": "R1", "u": "N0", "v": "N1", "length_m": 100.0, "speed_kmh": 36.0
-                },
-                "geometry": {
-                    "type": "LineString",
-                    "coordinates": [[80.240, 13.005], [80.241, 13.005]],
-                },
+                "properties": {"id": "R1", "u": "N0", "v": "N1", "length_m": 100.0, "speed_kmh": 36.0},
+                "geometry": {"type": "LineString", "coordinates": [[80.240, 13.005], [80.241, 13.005]]},
             },
             {
                 "type": "Feature",
-                "properties": {
-                    "id": "R2", "u": "N1", "v": "N2", "length_m": 100.0, "speed_kmh": 36.0
-                },
-                "geometry": {
-                    "type": "LineString",
-                    "coordinates": [[80.241, 13.005], [80.242, 13.005]],
-                },
+                "properties": {"id": "R2", "u": "N1", "v": "N2", "length_m": 100.0, "speed_kmh": 36.0},
+                "geometry": {"type": "LineString", "coordinates": [[80.241, 13.005], [80.242, 13.005]]},
             },
             {
                 "type": "Feature",
-                "properties": {
-                    "id": "R3", "u": "N0", "v": "N3", "length_m": 300.0, "speed_kmh": 36.0
-                },
-                "geometry": {
-                    "type": "LineString",
-                    "coordinates": [[80.240, 13.005], [80.241, 13.004]],
-                },
+                "properties": {"id": "R3", "u": "N0", "v": "N3", "length_m": 300.0, "speed_kmh": 36.0},
+                "geometry": {"type": "LineString", "coordinates": [[80.240, 13.005], [80.241, 13.004]]},
             },
             {
                 "type": "Feature",
-                "properties": {
-                    "id": "R4", "u": "N3", "v": "N2", "length_m": 300.0, "speed_kmh": 36.0
-                },
-                "geometry": {
-                    "type": "LineString",
-                    "coordinates": [[80.241, 13.004], [80.242, 13.005]],
-                },
+                "properties": {"id": "R4", "u": "N3", "v": "N2", "length_m": 300.0, "speed_kmh": 36.0},
+                "geometry": {"type": "LineString", "coordinates": [[80.241, 13.004], [80.242, 13.005]]},
             },
         ],
     }
@@ -93,9 +73,7 @@ class TestSpatialAccess(unittest.TestCase):
             "features": [
                 {
                     "type": "Feature",
-                    "properties": {
-                        "id": "D1", "name": "Depot", "facility_type": "depot", "nearest_node": "N0"
-                    },
+                    "properties": {"id": "D1", "name": "Depot", "facility_type": "depot", "nearest_node": "N0"},
                     "geometry": {"type": "Point", "coordinates": [80.240, 13.005]},
                 }
             ],

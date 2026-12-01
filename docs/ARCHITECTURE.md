@@ -6,6 +6,8 @@
 
 Every operational calculation—photogrammetric ray-ground intersection, SAR flood masking, building inundation overlap, road-graph shortest paths, priority scoring, and optimal resource assignment—runs in deterministic, unit-tested Python modules. Google Gemini (`google-genai`) is invoked server-side only to assist visual scene interpretation and draft human-readable deployment rationales, both constrained by strict schemas and audited by a deterministic Verifier agent.
 
+For package layering, unidirectional dependency boundaries, Protocol-based dependency injection, and frontend ES module organization, see [`docs/CODE_MODULARITY.md`](CODE_MODULARITY.md).
+
 ## System Diagram
 
 ```
@@ -59,7 +61,7 @@ All agents operate sequentially over a single typed `MissionState` (`backend/app
 
 ## Stateless Content-Hash Caching
 
-`run_id` is derived as a deterministic SHA-256 content hash of the mission inputs and active YAML configuration (`backend/app/core/cache.py`). On a cache hit, the instance serves the existing result immediately; on a cache miss (e.g., a cold Cloud Run container), the pipeline deterministically recomputes the identical `run_id` and artifacts. This eliminates sticky sessions and shared-disk dependencies across Cloud Run replicas.
+`run_id` is derived as a deterministic SHA-256 content hash of the mission inputs and active YAML configuration (`backend/app/core/cache.py`). On a cache hit, the instance serves the existing result immediately; on a cache miss (e.g., a cold Cloud Run instance), the pipeline deterministically recomputes the identical `run_id` and artifacts. This eliminates sticky sessions and shared-disk dependencies across Cloud Run replicas.
 
 ## Interactive API Documentation
 

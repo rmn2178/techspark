@@ -21,13 +21,13 @@ from __future__ import annotations
 import csv
 import json
 import math
-import subprocess
 from pathlib import Path
 from typing import Any
 
 import cv2
 import imageio_ffmpeg
 import numpy as np
+import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 DEMO = ROOT / "data" / "demo"
@@ -219,10 +219,7 @@ def generate_facilities() -> dict[str, Any]:
 def generate_resources() -> dict[str, Any]:
     return {
         "provenance": "simulated",
-        "note": (
-            "Sample response inventory for demonstration; "
-            "capacities and speeds are planning assumptions."
-        ),
+        "note": "Sample response inventory for demonstration; capacities and speeds are planning assumptions.",
         "units": [
             {
                 "id": "UNIT-BOAT-01",
@@ -345,9 +342,7 @@ def generate_satellite_rasters() -> None:
         "after_timestamp_utc": "2025-12-01T00:32:00Z",
         "crs": "EPSG:4326",
         "units": "dB",
-        "band_meaning": (
-            "VV backscatter sigma0 in decibels; water exhibits low specular return (<-15 dB)"
-        ),
+        "band_meaning": "VV backscatter sigma0 in decibels; water exhibits low specular return (<-15 dB)",
         "width_px": size,
         "height_px": size,
         "pixel_size_m": 5.0,
@@ -383,9 +378,7 @@ def generate_uav_mission() -> None:
             "At gimbal_pitch=-90 deg (nadir), camera z aligns with body +Z (down), "
             "camera y aligns with body -X (aft), camera x aligns with body +Y (right)."
         ),
-        "notes": (
-            "Lever arm and shutter-telemetry time offset are ignored in this simulated mission."
-        ),
+        "notes": "Lever arm and shutter-telemetry time offset are ignored in this simulated mission.",
     }
     (uav_dir / "camera.json").write_text(json.dumps(camera, indent=2), encoding="utf-8")
 
@@ -415,34 +408,73 @@ def generate_uav_mission() -> None:
         uav_n = 15.0 + 45.0 * frac
         uav_lon, uav_lat = en_to_lonlat(uav_e, uav_n)
         t_s = round(i / fps, 2)
-        telemetry_rows.append(
-            {
-                "t_s": t_s,
-                "frame_index": i,
-                "lat_deg": uav_lat,
-                "lon_deg": uav_lon,
-                "alt_msl_m": round(alt_agl + 12.0, 2),
-                "rel_alt_m": alt_agl,
-                "yaw_deg": 0.0,
-                "pitch_deg": 0.0,
-                "roll_deg": 0.0,
-                "gimbal_pitch_deg": -90.0,
-                "gimbal_yaw_deg": 0.0,
-                "gimbal_roll_deg": 0.0,
-            }
-        )
-        img, frame_obs = _render_uav_frame(
-            uav_e=uav_e,
-            uav_n=uav_n,
-            alt_agl=alt_agl,
-            width_px=width_px,
-            height_px=height_px,
-            fx=fx,
-            fy=fy,
-            cx=cx,
-            cy=cy,
-            gt_objects=gt_objects,
-        )
+        telemetry_rows.append({
+            "t_s": t_s,
+            "frame_index": i,
+            "lat_deg": uav_lat,
+            "lon_deg": uav_lon,
+            "alt_msl_m": round(alt_agl + 12.0, 2),
+            "rel_alt_m": alt_agl,
+            "yaw_deg": 0.0,
+            "pitch_deg": 0.0,
+            "roll_deg": 0.0,
+            "gimbal_pitch_deg": -90.0,
+            "gimbal_yaw_deg": 0.0,
+            "gimbal_roll_deg": 0.0,
+        })
+
+        # Render synthetic aerial frame (nadir, north = up, east = right)
+        # At nadir with yaw=0: d_north = -y_cam, d_east = x_cam, d_down = 1
+        # So pixel u = cx + fx * (obj_e - uav_e) / alt_agl
+        #    pixel v = cy - fy * (obj_n - uav_n) / alt_agl
+        img = np.full((height_px, width_px, 3), (125, 138, 128), dtype=np.uint8)  # muted terrain
+
+        # Draw floodwater band
+        for px_y in range(0, height_px, 8):
+            world_n = uav_n - (px_y - cy) * alt_agl / fy
+            for px_x in range(0, width_px, 8):
+                world_e = uav_e + (px_x - cx) * alt_agl / fx
+                in_lobe = ((world_e - 115.0) / 145.0) ** 2 + ((world_n - 15.0) / 195.0) ** 2 <= 1.0
+                if in_lobe:
+                    img[px_y : px_y + 8, px_x : px_x + 8] = (140, 105, 70)  # muddy flood water BGR
+
+        # Draw road lines
+        for road_n in (-100.0, 100.0):
+            v_road = int(round(cy - fy * (road_n - uav_n) / alt_agl))
+            if 0 <= v_road < height_px:
+                cv2.line(img, (0, v_road), (width_px - 1, v_road), (90, 90, 95), 6)
+
+        frame_obs = []
+        for obj in gt_objects:
+            de = obj["east_m"] - uav_e
+            dn = obj["north_m"] - uav_n
+            u = cx + fx * (de / alt_agl)
+            v = cy - fy * (dn / alt_agl)
+            half_px = max(6.0, (obj["size_m"] / 2.0) * fx / alt_agl)
+            if 8 <= u <= width_px - 8 and 8 <= v <= height_px - 8:
+                x1 = max(0, int(round(u - half_px)))
+                y1 = max(0, int(round(v - half_px)))
+                x2 = min(width_px - 1, int(round(u + half_px)))
+                y2 = min(height_px - 1, int(round(v + half_px)))
+                if obj["class"] == "person":
+                    cv2.circle(img, (int(round(u)), int(round(v))), max(6, int(half_px)), (30, 85, 235), -1)
+                    cv2.circle(img, (int(round(u)), int(round(v))), max(6, int(half_px)), (20, 20, 20), 1)
+                elif obj["class"] == "vehicle":
+                    cv2.rectangle(img, (x1, y1), (x2, y2), (220, 220, 235), -1)
+                    cv2.rectangle(img, (x1, y1), (x2, y2), (30, 30, 35), 2)
+                else:
+                    cv2.rectangle(img, (x1, y1), (x2, y2), (165, 175, 190), -1)
+                    cv2.rectangle(img, (x1, y1), (x2, y2), (45, 50, 55), 2)
+                obj_lon, obj_lat = en_to_lonlat(obj["east_m"], obj["north_m"])
+                frame_obs.append({
+                    "id": obj["id"],
+                    "class": obj["class"],
+                    "u_px": round(u, 2),
+                    "v_px": round(v, 2),
+                    "bbox_px": [x1, y1, x2, y2],
+                    "lat_deg": obj_lat,
+                    "lon_deg": obj_lon,
+                })
         gt_frames.append({"frame_index": i, "t_s": t_s, "objects": frame_obs})
         frames_bgr.append(img)
 
@@ -470,114 +502,25 @@ def generate_uav_mission() -> None:
     }
     (uav_dir / "ground_truth.json").write_text(json.dumps(gt_payload, indent=2), encoding="utf-8")
 
-    _encode_demo_mp4(frames_bgr, uav_dir / "mission_clip.mp4", width_px, height_px, fps)
-
-
-def _render_uav_frame(
-    *,
-    uav_e: float,
-    uav_n: float,
-    alt_agl: float,
-    width_px: int,
-    height_px: int,
-    fx: float,
-    fy: float,
-    cx: float,
-    cy: float,
-    gt_objects: list[dict[str, Any]],
-) -> tuple[np.ndarray, list[dict[str, Any]]]:
-    """Render one synthetic nadir UAV frame and project visible ground truth objects."""
-    img = np.full((height_px, width_px, 3), (125, 138, 128), dtype=np.uint8)
-
-    for px_y in range(0, height_px, 8):
-        world_n = uav_n - (px_y - cy) * alt_agl / fy
-        for px_x in range(0, width_px, 8):
-            world_e = uav_e + (px_x - cx) * alt_agl / fx
-            in_lobe = ((world_e - 115.0) / 145.0) ** 2 + ((world_n - 15.0) / 195.0) ** 2 <= 1.0
-            if in_lobe:
-                img[px_y : px_y + 8, px_x : px_x + 8] = (140, 105, 70)
-
-    for road_n in (-100.0, 100.0):
-        v_road = int(round(cy - fy * (road_n - uav_n) / alt_agl))
-        if 0 <= v_road < height_px:
-            cv2.line(img, (0, v_road), (width_px - 1, v_road), (90, 90, 95), 6)
-
-    frame_obs: list[dict[str, Any]] = []
-    for obj in gt_objects:
-        u = cx + fx * ((obj["east_m"] - uav_e) / alt_agl)
-        v = cy - fy * ((obj["north_m"] - uav_n) / alt_agl)
-        half_px = max(6.0, (obj["size_m"] / 2.0) * fx / alt_agl)
-        if not (8 <= u <= width_px - 8 and 8 <= v <= height_px - 8):
-            continue
-        x1 = max(0, int(round(u - half_px)))
-        y1 = max(0, int(round(v - half_px)))
-        x2 = min(width_px - 1, int(round(u + half_px)))
-        y2 = min(height_px - 1, int(round(v + half_px)))
-        if obj["class"] == "person":
-            center = (int(round(u)), int(round(v)))
-            radius = max(6, int(half_px))
-            cv2.circle(img, center, radius, (30, 85, 235), -1)
-            cv2.circle(img, center, radius, (20, 20, 20), 1)
-        elif obj["class"] == "vehicle":
-            cv2.rectangle(img, (x1, y1), (x2, y2), (220, 220, 235), -1)
-            cv2.rectangle(img, (x1, y1), (x2, y2), (30, 30, 35), 2)
-        else:
-            cv2.rectangle(img, (x1, y1), (x2, y2), (165, 175, 190), -1)
-            cv2.rectangle(img, (x1, y1), (x2, y2), (45, 50, 55), 2)
-        obj_lon, obj_lat = en_to_lonlat(obj["east_m"], obj["north_m"])
-        frame_obs.append(
-            {
-                "id": obj["id"],
-                "class": obj["class"],
-                "u_px": round(u, 2),
-                "v_px": round(v, 2),
-                "bbox_px": [x1, y1, x2, y2],
-                "lat_deg": obj_lat,
-                "lon_deg": obj_lon,
-            }
-        )
-    return img, frame_obs
-
-
-def _encode_demo_mp4(
-    frames_bgr: list[np.ndarray],
-    out_mp4: Path,
-    width_px: int,
-    height_px: int,
-    fps: float,
-) -> None:
-    """Encode synthetic BGR frames to browser-playable H.264 MP4."""
+    # Encode browser-playable H.264 MP4 using imageio-ffmpeg
     ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
+    out_mp4 = uav_dir / "mission_clip.mp4"
     cmd = [
         ffmpeg_exe,
         "-y",
-        "-f",
-        "rawvideo",
-        "-vcodec",
-        "rawvideo",
-        "-pix_fmt",
-        "bgr24",
-        "-s",
-        f"{width_px}x{height_px}",
-        "-r",
-        str(fps),
-        "-i",
-        "-",
+        "-f", "rawvideo",
+        "-vcodec", "rawvideo",
+        "-pix_fmt", "bgr24",
+        "-s", f"{width_px}x{height_px}",
+        "-r", str(fps),
+        "-i", "-",
         "-an",
-        "-vcodec",
-        "libx264",
-        "-pix_fmt",
-        "yuv420p",
-        "-movflags",
-        "+faststart",
+        "-vcodec", "libx264",
+        "-pix_fmt", "yuv420p",
+        "-movflags", "+faststart",
         str(out_mp4),
     ]
-    proc = subprocess.Popen(
-        cmd,
-        stdin=subprocess.PIPE,
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.PIPE,
-    )
+    proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
     assert proc.stdin is not None
     for frame in frames_bgr:
         proc.stdin.write(frame.tobytes())
@@ -590,16 +533,12 @@ def _encode_demo_mp4(
 
 def main() -> None:
     DEMO.mkdir(parents=True, exist_ok=True)
-    outputs = {
-        "aoi.geojson": generate_aoi(),
-        "roads.geojson": generate_roads(),
-        "buildings.geojson": generate_buildings(),
-        "facilities.geojson": generate_facilities(),
-        "resources.json": generate_resources(),
-        "assumptions.json": generate_assumptions(),
-    }
-    for filename, payload in outputs.items():
-        (DEMO / filename).write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    (DEMO / "aoi.geojson").write_text(json.dumps(generate_aoi(), indent=2), encoding="utf-8")
+    (DEMO / "roads.geojson").write_text(json.dumps(generate_roads(), indent=2), encoding="utf-8")
+    (DEMO / "buildings.geojson").write_text(json.dumps(generate_buildings(), indent=2), encoding="utf-8")
+    (DEMO / "facilities.geojson").write_text(json.dumps(generate_facilities(), indent=2), encoding="utf-8")
+    (DEMO / "resources.json").write_text(json.dumps(generate_resources(), indent=2), encoding="utf-8")
+    (DEMO / "assumptions.json").write_text(json.dumps(generate_assumptions(), indent=2), encoding="utf-8")
     generate_satellite_rasters()
     generate_uav_mission()
     print(f"Demo data generated successfully in {DEMO}")

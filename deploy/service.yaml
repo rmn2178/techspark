@@ -21,7 +21,8 @@ spec:
       serviceAccountName: floodline-runner@PROJECT_ID.iam.gserviceaccount.com
       containers:
         - name: floodline
-          image: REGION-docker.pkg.dev/PROJECT_ID/floodline/floodline:latest
+          # Replace with the Buildpacks source-built image URI when applying declaratively
+          image: gcr.io/PROJECT_ID/floodline:latest
           ports:
             - name: http1
               containerPort: 8080

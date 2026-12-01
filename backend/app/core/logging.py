@@ -10,7 +10,7 @@ import json
 import logging
 import re
 import sys
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from typing import Any
 
 SECRET_PATTERNS = (
@@ -48,7 +48,7 @@ class CloudJsonFormatter(logging.Formatter):
 
     def format(self, record: logging.LogRecord) -> str:
         payload: dict[str, Any] = {
-            "timestamp": datetime.now(UTC).isoformat(),
+            "timestamp": datetime.now(timezone.utc).isoformat(),
             "severity": record.levelname,
             "logger": record.name,
             "message": redact_text(record.getMessage()),

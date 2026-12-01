@@ -74,10 +74,7 @@ class PrioritiserAgent(BaseAgent):
                 "top_priority_zone": top_zone,
                 "top_score": zones[0]["score"] if zones else 0.0,
             },
-            "notes": (
-                "Scores combine exposed people (assumption-based), exposure severity, "
-                "facilities, access cut-off, and confidence."
-            ),
+            "notes": "Scores combine exposed people (assumption-based), exposure severity, facilities, access cut-off, and confidence.",
         }
 
     def _score_zones(
@@ -156,9 +153,7 @@ def _fallback_score_zones(
             exp = str(b.get("inundation_exposure", "none"))
             btype = str(b.get("building_type", b.get("occupancy_type", "residential")))
             floors = float(b.get("floors", 1))
-            est_people += (
-                floors * float(occ_per_floor.get(btype, 6.0)) * float(exp_mult.get(exp, 0.5))
-            )
+            est_people += floors * float(occ_per_floor.get(btype, 6.0)) * float(exp_mult.get(exp, 0.5))
             sev_vals.append(sev_weight.get(exp, 0.0))
             if access_by_bldg.get(str(b["building_id"]), {}).get("isolated", False):
                 isolated_cnt += 1
@@ -203,9 +198,7 @@ def _fallback_score_zones(
                 "building_ids": [str(b["building_id"]) for b in bldgs],
                 "estimated_exposed_people": int(round(est_people)),
                 "isolated": isolated_cnt > 0,
-                "required_mobility": (
-                    ["boat", "air"] if isolated_cnt > 0 else ["road", "boat", "air"]
-                ),
+                "required_mobility": ["boat", "air"] if isolated_cnt > 0 else ["road", "boat", "air"],
                 "nearby_facilities": near_facs,
                 "detection_count": len(near_dets),
                 "score": total_score,

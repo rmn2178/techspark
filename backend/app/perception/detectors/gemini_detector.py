@@ -31,65 +31,6 @@ class GeminiVisionError(Exception):
         self.message = message
 
 
-def _parse_box_to_pixels(
-    box_2d: Any, img_width_px: int, img_height_px: int
-) -> tuple[float, float, float, float] | None:
-    if not isinstance(box_2d, list) or len(box_2d) != 4:
-        return None
-    try:
-        ymin, xmin, ymax, xmax = (float(v) for v in box_2d)
-    except (TypeError, ValueError):
-        return None
-
-    # Reject completely out-of-image or inverted coordinates
-    if xmax <= 0.0 or ymax <= 0.0 or xmin >= 1000.0 or ymin >= 1000.0:
-        return None
-    if xmin >= xmax or ymin >= ymax:
-        return None
-
-    x1 = max(0.0, min(float(img_width_px), (xmin / 1000.0) * img_width_px))
-    y1 = max(0.0, min(float(img_height_px), (ymin / 1000.0) * img_height_px))
-    x2 = max(0.0, min(float(img_width_px), (xmax / 1000.0) * img_width_px))
-    y2 = max(0.0, min(float(img_height_px), (ymax / 1000.0) * img_height_px))
-    if x2 <= x1 or y2 <= y1:
-        return None
-    return (round(x1, 2), round(y1, 2), round(x2, 2), round(y2, 2))
-
-
-def _parse_detection_item(
-    item: Any,
-    *,
-    img_width_px: int,
-    img_height_px: int,
-    frame_index: int,
-    confidence_threshold: float,
-) -> RawDetection | None:
-    if not isinstance(item, dict):
-        return None
-    cls_name = str(item.get("class", item.get("class_name", ""))).strip().lower()
-    if cls_name not in ALLOWED_CLASSES:
-        return None
-    try:
-        conf = float(item.get("confidence", 0.0))
-    except (TypeError, ValueError):
-        return None
-    if conf < confidence_threshold or conf > 1.0:
-        return None
-
-    bbox_px = _parse_box_to_pixels(item.get("box_2d"), img_width_px, img_height_px)
-    if bbox_px is None:
-        return None
-
-    return RawDetection(
-        class_name=cls_name,
-        confidence=round(conf, 4),
-        bbox_px=bbox_px,
-        frame_index=frame_index,
-        backend="gemini",
-        source="uav_video",
-    )
-
-
 def parse_gemini_detection_json(
     raw_text: str,
     *,
@@ -106,26 +47,57 @@ def parse_gemini_detection_json(
     try:
         payload = json.loads(raw_text)
     except json.JSONDecodeError as exc:
-        raise GeminiVisionError(
-            "malformed_json", "Gemini returned non-JSON detection output"
-        ) from exc
+        raise GeminiVisionError("malformed_json", "Gemini returned non-JSON detection output") from exc
 
     if not isinstance(payload, dict) or not isinstance(payload.get("detections"), list):
-        raise GeminiVisionError(
-            "malformed_json", "Gemini detection payload missing 'detections' list"
-        )
+        raise GeminiVisionError("malformed_json", "Gemini detection payload missing 'detections' list")
 
     validated: list[RawDetection] = []
     for item in payload["detections"]:
-        det = _parse_detection_item(
-            item,
-            img_width_px=img_width_px,
-            img_height_px=img_height_px,
-            frame_index=frame_index,
-            confidence_threshold=confidence_threshold,
+        if not isinstance(item, dict):
+            continue
+        cls_name = str(item.get("class", item.get("class_name", ""))).strip().lower()
+        if cls_name not in ALLOWED_CLASSES:
+            continue
+        try:
+            conf = float(item.get("confidence", 0.0))
+        except (TypeError, ValueError):
+            continue
+        if conf < confidence_threshold or conf > 1.0:
+            continue
+
+        box_2d = item.get("box_2d")
+        if not isinstance(box_2d, list) or len(box_2d) != 4:
+            continue
+        try:
+            ymin, xmin, ymax, xmax = (float(v) for v in box_2d)
+        except (TypeError, ValueError):
+            continue
+
+        # Reject completely out-of-image coordinates (>1000 or <0)
+        if xmax <= 0.0 or ymax <= 0.0 or xmin >= 1000.0 or ymin >= 1000.0:
+            continue
+        if xmin >= xmax or ymin >= ymax:
+            continue
+
+        # Clamp strictly into [0, 1000] then project to pixel bounds
+        x1 = max(0.0, min(float(img_width_px), (xmin / 1000.0) * img_width_px))
+        y1 = max(0.0, min(float(img_height_px), (ymin / 1000.0) * img_height_px))
+        x2 = max(0.0, min(float(img_width_px), (xmax / 1000.0) * img_width_px))
+        y2 = max(0.0, min(float(img_height_px), (ymax / 1000.0) * img_height_px))
+        if x2 <= x1 or y2 <= y1:
+            continue
+
+        validated.append(
+            RawDetection(
+                class_name=cls_name,
+                confidence=round(conf, 4),
+                bbox_px=(round(x1, 2), round(y1, 2), round(x2, 2), round(y2, 2)),
+                frame_index=frame_index,
+                backend="gemini",
+                source="uav_video",
+            )
         )
-        if det is not None:
-            validated.append(det)
     return validated
 
 

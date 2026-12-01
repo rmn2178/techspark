@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Build and deploy Floodline to Google Cloud Run with Secret Manager integration.
+# Build and deploy Floodline directly from source to Google Cloud Run (Buildpacks)
+# with Secret Manager integration.
 # Usage:
 #   GCP_PROJECT_ID=my-project GCP_REGION=asia-south1 ./deploy/cloudrun.sh
 set -euo pipefail
@@ -7,22 +8,13 @@ set -euo pipefail
 PROJECT_ID="${GCP_PROJECT_ID:?Set GCP_PROJECT_ID before deploying}"
 REGION="${GCP_REGION:-asia-south1}"
 SERVICE_NAME="${CLOUDRUN_SERVICE:-floodline}"
-AR_REPO="${AR_REPO:-floodline}"
 SECRET_NAME="${GEMINI_SECRET_NAME:-floodline-gemini-api-key}"
-IMAGE_TAG="${IMAGE_TAG:-$(git rev-parse --short HEAD 2>/dev/null || echo latest)}"
-IMAGE_URI="${REGION}-docker.pkg.dev/${PROJECT_ID}/${AR_REPO}/${SERVICE_NAME}:${IMAGE_TAG}"
 
-echo "==> Building container image via Cloud Build: ${IMAGE_URI}"
-gcloud builds submit \
-  --project="${PROJECT_ID}" \
-  --tag="${IMAGE_URI}" \
-  .
-
-echo "==> Deploying ${SERVICE_NAME} to Cloud Run (${REGION})"
+echo "==> Deploying ${SERVICE_NAME} from source via Cloud Run Buildpacks (${REGION})"
 gcloud run deploy "${SERVICE_NAME}" \
+  --source . \
   --project="${PROJECT_ID}" \
   --region="${REGION}" \
-  --image="${IMAGE_URI}" \
   --platform=managed \
   --memory=2Gi \
   --cpu=2 \

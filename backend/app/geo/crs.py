@@ -29,7 +29,7 @@ WGS84_CRS = CRS.from_epsg(4326)
 
 
 class LocalTangentPlane:
-    """Metric Azimuthal Equidistant tangent plane centred on (origin_lat_deg, origin_lon_deg)."""
+    """Metric Azimuthal Equidistant local tangent plane centred on (origin_lat_deg, origin_lon_deg)."""
 
     def __init__(self, origin_lat_deg: float, origin_lon_deg: float) -> None:
         if not (-90.0 <= origin_lat_deg <= 90.0):
@@ -76,7 +76,7 @@ class LocalTangentPlane:
     def distance_m(
         self, lat1_deg: float, lon1_deg: float, lat2_deg: float, lon2_deg: float
     ) -> float:
-        """Compute metric planar distance (m) between two WGS84 points on this tangent plane."""
+        """Compute metric planar distance (metres) between two WGS84 points on this tangent plane."""
         e1, n1 = self.latlon_to_en(lat1_deg, lon1_deg)
         e2, n2 = self.latlon_to_en(lat2_deg, lon2_deg)
         return float(math.hypot(e2 - e1, n2 - n1))
@@ -85,7 +85,7 @@ class LocalTangentPlane:
 def distance_m(
     lat1_deg: float, lon1_deg: float, lat2_deg: float, lon2_deg: float
 ) -> float:
-    """Compute metric distance (m) between two WGS84 coordinates using a centred AEQD plane."""
+    """Compute metric distance in metres between two WGS84 coordinates using a centred AEQD plane."""
     ltp = LocalTangentPlane(lat1_deg, lon1_deg)
     e2, n2 = ltp.latlon_to_en(lat2_deg, lon2_deg)
     return float(math.hypot(e2, n2))

@@ -2,19 +2,29 @@
 
 Purpose:
     Intersect vectorised flood polygons with building footprints and road
-    segments via an STRtree spatial index to classify building inundation
-    exposure (none | minor | major | inundated) and flag blocked road segments.
+    segments via an ``STRtree`` spatial index to classify building inundation
+    exposure (``none | minor | major | inundated``) and flag blocked road
+    segments.
+
+Responsibilities:
+    - Normalise heterogeneous flood polygon inputs (GeoJSON Features, raw
+      geometries, or Shapely geometries) into valid Shapely polygons.
+    - Accelerate building-vs-flood and road-vs-flood overlap queries with an
+      R-tree (``STRtree``) and union overlapping flood polygons before area or
+      length division so overlapping flood parts are never double-counted.
+    - Orchestrate the full SAR-to-exposure pipeline for a mission directory.
 
 Inputs/Outputs:
-    - assess_building_exposure(buildings_geojson, flood_polygons, cfg=None) -> list[dict]
-    - assess_road_blocking(roads_geojson, flood_polygons, cfg=None) -> list[dict]
-    - run_flood_analysis(demo_dir: Path) -> dict[str, Any]
+    - ``assess_building_exposure(buildings_geojson, flood_polygons, cfg=None)`` -> ``list[dict]``
+    - ``assess_road_blocking(roads_geojson, flood_polygons, cfg=None)`` -> ``list[dict]``
+    - ``run_flood_analysis(demo_dir: Path)`` -> ``dict[str, Any]``
 
-Conventions & Units:
-    - Flood overlap on buildings is explicitly named 'inundation_exposure',
-      never structural damage.
-    - Cutoffs loaded from configs/hazard.yaml.
-    - GeoJSON coordinates follow RFC 7946 [lon, lat].
+Units & Conventions:
+    - Flood overlap on buildings is explicitly named ``inundation_exposure``,
+      never structural damage (remote sensing cannot inspect structural integrity).
+    - Fraction thresholds are dimensionless ratios in ``[0.0, 1.0]`` loaded from
+      ``configs/hazard.yaml``.
+    - GeoJSON coordinates follow RFC 7946 ``[lon, lat]`` order.
 """
 
 from __future__ import annotations
@@ -34,7 +44,15 @@ from backend.app.hazard.raster_io import load_sar_pair
 
 
 def _to_shapely_polygons(flood_polygons: list[Any]) -> list[BaseGeometry]:
-    """Convert a list of GeoJSON Feature dicts, geometry dicts, or Shapely objects to geometries."""
+    """Convert GeoJSON Features, geometry dicts, or Shapely objects to valid geometries.
+
+    Args:
+        flood_polygons: Sequence of GeoJSON Feature dicts, geometry dicts, or
+            Shapely ``BaseGeometry`` instances.
+
+    Returns:
+        List of valid, non-empty Shapely geometries ready for ``STRtree`` indexing.
+    """
     geoms: list[BaseGeometry] = []
     for item in flood_polygons:
         if isinstance(item, BaseGeometry):
@@ -51,7 +69,16 @@ def _to_shapely_polygons(flood_polygons: list[Any]) -> list[BaseGeometry]:
 
 
 def _classify_exposure(fraction: float, cutoffs: dict[str, float]) -> str:
-    """Map flooded-area fraction [0, 1] to none | minor | major | inundated."""
+    """Map a flooded-area fraction in ``[0, 1]`` to an inundation exposure tier.
+
+    Args:
+        fraction: Ratio of flooded footprint area to total footprint area.
+        cutoffs: Threshold mapping with optional keys ``minor_min``,
+            ``major_min``, and ``inundated_min``.
+
+    Returns:
+        One of ``"inundated"``, ``"major"``, ``"minor"``, or ``"none"``.
+    """
     if fraction >= float(cutoffs.get("inundated_min", 0.65)):
         return "inundated"
     if fraction >= float(cutoffs.get("major_min", 0.30)):
@@ -66,7 +93,19 @@ def assess_building_exposure(
     flood_polygons: list[Any],
     cfg: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
-    """Compute flooded-area fraction and inundation_exposure for each building using STRtree."""
+    """Compute flooded-area fraction and ``inundation_exposure`` per building.
+
+    Args:
+        buildings_geojson: GeoJSON ``FeatureCollection`` of building polygons.
+        flood_polygons: Flood polygon features or Shapely geometries.
+        cfg: Optional hazard configuration dict (either full ``hazard.yaml`` or
+            the ``building_severity_fraction`` sub-dict).
+
+    Returns:
+        List of per-building assessment dicts containing ``building_id``,
+        ``flooded_area_fraction``, ``inundation_exposure``, ``centroid_lonlat``,
+        and original building metadata/geometry.
+    """
     if cfg is None:
         cutoffs = load_yaml_config("hazard.yaml")["building_severity_fraction"]
     elif "building_severity_fraction" in cfg:
@@ -94,6 +133,8 @@ def assess_building_exposure(
                 if flood_geoms[int(i)].intersects(b_geom)
             ]
             if overlapping:
+                # Union overlapping flood polygons before measuring intersection
+                # area so shared overlap between adjacent polygons is counted once.
                 union_flood = unary_union(overlapping)
                 inter_area = float(b_geom.intersection(union_flood).area)
                 fraction = min(1.0, max(0.0, inter_area / b_area))
@@ -121,7 +162,19 @@ def assess_road_blocking(
     flood_polygons: list[Any],
     cfg: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
-    """Compute flooded-length fraction and blocked status for each road segment using STRtree."""
+    """Compute flooded-length fraction and blocked status per road segment.
+
+    Args:
+        roads_geojson: GeoJSON ``FeatureCollection`` of road ``LineString`` features.
+        flood_polygons: Flood polygon features or Shapely geometries.
+        cfg: Optional hazard configuration dict (either full ``hazard.yaml`` or
+            the ``road_blocking`` sub-dict).
+
+    Returns:
+        List of per-road status dicts with ``road_id``, ``flooded_length_fraction``,
+        ``blocked`` (bool), ``status`` (``"blocked"`` or ``"passable"``), and
+        topology/geometry metadata.
+    """
     if cfg is None:
         road_cfg = load_yaml_config("hazard.yaml")["road_blocking"]
     elif "road_blocking" in cfg:
@@ -148,6 +201,8 @@ def assess_road_blocking(
                 if flood_geoms[int(i)].intersects(r_geom)
             ]
             if overlapping:
+                # Union overlapping flood polygons so the intersected line length
+                # never exceeds the road segment's own length.
                 union_flood = unary_union(overlapping)
                 inter_len = float(r_geom.intersection(union_flood).length)
                 fraction = min(1.0, max(0.0, inter_len / r_len))
@@ -173,7 +228,16 @@ def assess_road_blocking(
 
 
 def run_flood_analysis(demo_dir: Path) -> dict[str, Any]:
-    """Run full SAR flood mask, building inundation exposure, and road blocking analysis."""
+    """Run the full SAR flood mask, building exposure, and road blocking pipeline.
+
+    Args:
+        demo_dir: Mission data directory containing ``satellite/``,
+            ``buildings.geojson``, and ``roads.geojson``.
+
+    Returns:
+        Dictionary with keys ``provenance``, ``flood_polygons``,
+        ``building_exposures``, ``road_statuses``, and aggregate ``summary``.
+    """
     before_db, after_db, meta = load_sar_pair(demo_dir / "satellite")
     buildings_geojson = json.loads(
         (demo_dir / "buildings.geojson").read_text(encoding="utf-8")

@@ -2,7 +2,7 @@
 
 Inputs/Outputs:
 - LLMClientProtocol.generate_json(system_prompt, user_prompt, max_output_tokens) -> LLMResult
-- GeminiLLMClient: lazy google.genai.Client, transient-only retries, SHA-256 cache, token logs.
+- GeminiLLMClient: lazy google.genai.Client, transient-only retries, SHA-256 response cache, token logging.
 - NoKeyLLMClient: explicit degraded client triggering labelled template fallback.
 Conventions: Never logs API keys; separates timeout/quota/auth/malformed_json errors.
 """
@@ -78,7 +78,7 @@ class NoKeyLLMClient:
 
 
 class GeminiLLMClient:
-    """Google Gemini client via google-genai with caching, timeouts, and transient retries."""
+    """Google Gemini client using google-genai with caching, timeouts, and transient-only retries."""
 
     mode: str = "gemini"
 
@@ -99,7 +99,7 @@ class GeminiLLMClient:
         self._cache: BoundedCache[LLMResult] = BoundedCache(max_items=64)
 
     def _cache_key(self, system_prompt: str, user_prompt: str, max_output_tokens: int) -> str:
-        raw = f"{self._model}|{max_output_tokens}|{system_prompt}|{user_prompt}".encode()
+        raw = f"{self._model}|{max_output_tokens}|{system_prompt}|{user_prompt}".encode("utf-8")
         return hashlib.sha256(raw).hexdigest()
 
     def _get_client(self) -> Any:
@@ -150,9 +150,7 @@ class GeminiLLMClient:
                 try:
                     parsed = json.loads(raw_text)
                 except json.JSONDecodeError as exc:
-                    raise _CategorizedLLMError(
-                        "malformed_json", "Model returned invalid JSON"
-                    ) from exc
+                    raise _CategorizedLLMError("malformed_json", "Model returned invalid JSON") from exc
 
                 if not isinstance(parsed, dict):
                     raise _CategorizedLLMError("malformed_json", "Expected JSON object from model")

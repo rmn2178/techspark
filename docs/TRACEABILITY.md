@@ -27,9 +27,9 @@ This matrix maps every functional requirement (`R1`â€“`R7`), deliverable (`D1`â€
 | Signal | DoD IDs | Evidence Files | Verify Command |
 |--------|---------|----------------|----------------|
 | **Problem Alignment** | `PSA-1`..`PSA-5` | `docs/PROBLEM_STATEMENT.md`, `docs/TRACEABILITY.md`, `DATA_SOURCES.md`, `docs/GEOREFERENCING.md`, `README.md` | `python3 scripts/check_readme.py` |
-| **Code Quality** | `CQ-1`..`CQ-9` | `pyproject.toml`, `backend/app/core/errors.py`, `configs/*.yaml`, `docs/DECISIONS.md`, `Makefile` | `ruff check backend scripts && mypy backend/app` |
-| **Security** | `SEC-1`..`SEC-13` | `SECURITY.md`, `backend/app/api/security.py`, `backend/app/api/limits.py`, `backend/app/core/config.py`, `Dockerfile`, `.github/workflows/ci.yml` | `pytest backend/tests/security && bandit -r backend/app -ll` |
-| **Efficiency** | `EFF-1`..`EFF-10` | `backend/app/core/cache.py`, `backend/app/geo/georef.py`, `backend/app/hazard/damage.py`, `backend/app/spatial/network.py`, `backend/app/edge/benchmark.py`, `Dockerfile` | `make bench` |
+| **Code Quality** | `CQ-1`..`CQ-9` | `pyproject.toml`, `backend/app/core/errors.py`, `configs/*.yaml`, `docs/DECISIONS.md`, `docs/CODE_MODULARITY.md`, `Makefile` | `ruff check backend scripts && mypy backend/app` |
+| **Security** | `SEC-1`..`SEC-13` | `SECURITY.md`, `backend/app/api/security.py`, `backend/app/core/config.py`, `Procfile`, `deploy/service.yaml`, `.github/workflows/ci.yml` (SEC-12: Cloud Run Buildpacks Python runtime hardening & `/healthz` probes) | `pytest backend/tests/security && bandit -r backend/app -ll` |
+| **Efficiency** | `EFF-1`..`EFF-10` | `backend/app/core/cache.py`, `backend/app/geo/georef.py`, `backend/app/hazard/damage.py`, `backend/app/spatial/network.py`, `backend/app/edge/benchmark.py`, `Procfile`, `deploy/cloudrun.sh` (EFF-9: slim Cloud Run Buildpacks Python runtime) | `make bench` |
 | **Testing** | `TST-1`..`TST-10` | `TESTING.md`, `backend/tests/unit/`, `backend/tests/integration/`, `backend/tests/security/`, `.github/workflows/ci.yml` | `make test` |
 | **Accessibility** | `A11Y-1`..`A11Y-9` | `ACCESSIBILITY.md`, `backend/app/static/styles/tokens.css`, `backend/app/perception/captions.py`, `scripts/check_contrast.py` | `python3 scripts/check_contrast.py` |
 | **Google Services** | `GS-1`..`GS-7` | `backend/app/agents/llm.py`, `backend/app/core/config.py`, `backend/app/core/logging.py`, `deploy/cloudrun.sh`, `deploy/service.yaml` | `pytest backend/tests/unit/agents backend/tests/unit/core` |

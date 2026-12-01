@@ -54,19 +54,19 @@ def compute_nearest_facilities(
 
     for ftype, items in by_type.items():
         if not items:
-            for node_entry in per_node.values():
-                node_entry[ftype] = None
+            for nid in per_node:
+                per_node[nid][ftype] = None
             continue
         source_nodes = [item["node_id"] for item in items]
         reach = graph.multi_source_dijkstra(source_nodes)
-        for nid, node_entry in per_node.items():
+        for nid in per_node:
             info = reach.get(nid)
             if info is None:
-                node_entry[ftype] = None
+                per_node[nid][ftype] = None
             else:
                 src_node = info["nearest_source"]
                 fac = node_to_facilities[(ftype, src_node)]
-                node_entry[ftype] = {
+                per_node[nid][ftype] = {
                     "facility_id": fac["facility_id"],
                     "name": fac["name"],
                     "node_id": src_node,

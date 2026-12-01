@@ -58,9 +58,7 @@ class ImageInterpreterAgent(BaseAgent):
         self.last_edge_result = edge_res
 
         radius_cfg = det_cfg.get("spatial_dedupe", {}).get("radius_m", {})
-        merged = deduplicate_georef_detections(
-            edge_res.georef_detections, radius_by_class_m=radius_cfg
-        )
+        merged = deduplicate_georef_detections(edge_res.georef_detections, radius_by_class_m=radius_cfg)
 
         state.frames_processed = edge_res.frames_processed
         state.raw_detection_count = edge_res.raw_detection_count
@@ -69,8 +67,7 @@ class ImageInterpreterAgent(BaseAgent):
 
         counts = Counter(d.class_name for d in merged)
         template_summary = (
-            f"Processed {edge_res.frames_processed} UAV frames using the "
-            f"{edge_res.backend} backend; "
+            f"Processed {edge_res.frames_processed} UAV frames using the {edge_res.backend} backend; "
             f"merged {edge_res.raw_detection_count} raw observations into {len(merged)} unique "
             f"georeferenced objects ({counts.get('person', 0)} person, "
             f"{counts.get('vehicle', 0)} vehicle, {counts.get('building', 0)} building)."
@@ -101,11 +98,7 @@ class ImageInterpreterAgent(BaseAgent):
                 + wrap_untrusted_data("mission_name", state.mission_name)
             )
             llm_res = self._llm.generate_json(system_prompt, user_prompt, max_output_tokens=256)
-            if (
-                llm_res.ok
-                and llm_res.parsed_json
-                and isinstance(llm_res.parsed_json.get("summary"), str)
-            ):
+            if llm_res.ok and llm_res.parsed_json and isinstance(llm_res.parsed_json.get("summary"), str):
                 summary_text = llm_res.parsed_json["summary"].strip() or template_summary
                 summary_source = "gemini"
                 mode = "gemini"
@@ -119,11 +112,7 @@ class ImageInterpreterAgent(BaseAgent):
 
         return {
             "mode": mode,
-            "tools_used": [
-                "EdgePipeline",
-                "deduplicate_georef_detections",
-                f"detector:{edge_res.backend}",
-            ],
+            "tools_used": ["EdgePipeline", "deduplicate_georef_detections", f"detector:{edge_res.backend}"],
             "status": "completed",
             "input_summary": {
                 "frame_stride": state.frame_stride,

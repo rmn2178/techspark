@@ -44,11 +44,7 @@ class DamageAnalystAgent(BaseAgent):
 
         return {
             "mode": "deterministic",
-            "tools_used": [
-                "compute_flood_mask",
-                "assess_building_exposure",
-                "assess_road_blocking",
-            ],
+            "tools_used": ["compute_flood_mask", "assess_building_exposure", "assess_road_blocking"],
             "status": "completed",
             "input_summary": {
                 "satellite_dir": str(self._demo_dir.name),
