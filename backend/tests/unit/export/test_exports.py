@@ -29,7 +29,9 @@ class TestExports(unittest.TestCase):
             track_id=1,
             lat_deg=13.00512,
             lon_deg=80.24588,
-            georef=GeorefMetadata(method="pinhole_flat_ground", altitude_agl_m=90.0, pose_id="pose-0004"),
+            georef=GeorefMetadata(
+                method="pinhole_flat_ground", altitude_agl_m=90.0, pose_id="pose-0004"
+            ),
             severity="major",
             basis="uav_detection",
             zone_id="Z-01",
@@ -40,7 +42,9 @@ class TestExports(unittest.TestCase):
 
     def test_geojson_lon_lat_order_and_schema_validation(self) -> None:
         det = self._sample_detection()
-        fc = detections_to_geojson([det], run_id="abcdef123456", provenance="simulated", backend="reference")
+        fc = detections_to_geojson(
+            [det], run_id="abcdef123456", provenance="simulated", backend="reference"
+        )
         schema = load_schema("detections.schema.json")
         jsonschema.validate(instance=fc, schema=schema)
 

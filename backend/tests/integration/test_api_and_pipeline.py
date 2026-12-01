@@ -39,25 +39,8 @@ class TestApiAndPipelineEndToEnd(unittest.TestCase):
         self.assertIn("text/html", idx.headers.get("content-type", ""))
         self.assertIn("Floodline", idx.text)
 
-    def test_full_demo_mission_journey(self) -> None:
-        # 1. Mission metadata
-        m = self.client.get("/api/v1/mission")
-        self.assertEqual(m.status_code, 200)
-        m_data = m.json()
-        self.assertEqual(m_data.get("provenance"), "simulated")
-
-        # 2. Start demo run (one-click, no Gemini key -> labelled template fallback)
-        r = self.client.post("/api/v1/runs", json={})
-        self.assertIn(r.status_code, (200, 202))
-        run_id = r.json()["run_id"]
-        self.assertRegex(run_id, r"^[a-f0-9]{12,64}$")
-
-        # 3. Check status
-        status_resp = self.client.get(f"/api/v1/runs/{run_id}")
-        self.assertEqual(status_resp.status_code, 200)
-        self.assertIn(status_resp.json()["status"], ("completed", "running"))
-
-        # 4. Layers (GeoJSON FeatureCollections for AOI, flood polygons, buildings, roads, facilities)
+    def _assert_layers_zones_plan_and_trace(self, run_id: str) -> None:
+        # 4. Layers (GeoJSON FeatureCollections for AOI, flood, buildings, roads, facilities)
         layers = self.client.get(f"/api/v1/runs/{run_id}/layers")
         self.assertEqual(layers.status_code, 200)
         ldata = layers.json()
@@ -92,6 +75,7 @@ class TestApiAndPipelineEndToEnd(unittest.TestCase):
         agent_names = [e["agent_name"] for e in entries]
         self.assertEqual(len(set(agent_names)), 6)
 
+    def _assert_exports_video_and_sitrep(self, run_id: str) -> None:
         # 8. GeoJSON export + schema validation + RFC 7946 [lon, lat] order
         gj = self.client.get(f"/api/v1/runs/{run_id}/detections.geojson")
         self.assertEqual(gj.status_code, 200)
@@ -132,6 +116,27 @@ class TestApiAndPipelineEndToEnd(unittest.TestCase):
         sitrep = self.client.get(f"/sitrep?run_id={run_id}")
         self.assertEqual(sitrep.status_code, 200)
         self.assertIn("Situation Report", sitrep.text)
+
+    def test_full_demo_mission_journey(self) -> None:
+        # 1. Mission metadata
+        m = self.client.get("/api/v1/mission")
+        self.assertEqual(m.status_code, 200)
+        m_data = m.json()
+        self.assertEqual(m_data.get("provenance"), "simulated")
+
+        # 2. Start demo run (one-click, no Gemini key -> labelled template fallback)
+        r = self.client.post("/api/v1/runs", json={})
+        self.assertIn(r.status_code, (200, 202))
+        run_id = r.json()["run_id"]
+        self.assertRegex(run_id, r"^[a-f0-9]{12,64}$")
+
+        # 3. Check status
+        status_resp = self.client.get(f"/api/v1/runs/{run_id}")
+        self.assertEqual(status_resp.status_code, 200)
+        self.assertIn(status_resp.json()["status"], ("completed", "running"))
+
+        self._assert_layers_zones_plan_and_trace(run_id)
+        self._assert_exports_video_and_sitrep(run_id)
 
     def test_georef_evaluation_endpoint(self) -> None:
         r = self.client.get("/api/v1/evaluation/georef")

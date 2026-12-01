@@ -122,13 +122,14 @@ def encode_annotated_video(
         "+faststart",
         str(out_path),
     ]
-    proc = subprocess.Popen(
+    proc = subprocess.Popen(  # noqa: S603
         cmd,
         stdin=subprocess.PIPE,
         stdout=subprocess.DEVNULL,
         stderr=subprocess.PIPE,
     )
-    assert proc.stdin is not None
+    if proc.stdin is None:
+        raise RuntimeError("ffmpeg stdin pipe failed to open")
     for frame in frames_bgr:
         proc.stdin.write(np.ascontiguousarray(frame).tobytes())
     proc.stdin.close()

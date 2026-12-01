@@ -2,7 +2,7 @@
 
 Inputs/Outputs:
 - EdgePipeline.run(video_path, telemetry_path, camera_path, jsonl_out_path) -> EdgeRunResult
-Conventions: Streaming decode -> stride -> letterbox -> detector -> NMS -> tracker -> georef -> JSONL.
+Conventions: Streaming decode -> stride -> letterbox -> detector -> NMS -> tracker -> georef/JSONL.
 """
 
 from __future__ import annotations
@@ -11,8 +11,9 @@ import json
 import time
 from collections import deque
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 
@@ -35,7 +36,7 @@ from backend.app.perception.types import (
 )
 from backend.app.perception.video_io import iter_video_frames
 
-BASE_MISSION_TIME_UTC = datetime(2025, 12, 1, 6, 0, 0, tzinfo=timezone.utc)
+BASE_MISSION_TIME_UTC = datetime(2025, 12, 1, 6, 0, 0, tzinfo=UTC)
 
 
 @dataclass
@@ -149,76 +150,25 @@ class EdgePipeline:
                 timings.decode_ms += (time.perf_counter() - t0) * 1000.0
                 frames_processed += 1
 
-                t1 = time.perf_counter()
-                _padded, _scale, _pad = letterbox_image(
-                    frame_bgr,
-                    target_size=(self._input_size[0], self._input_size[1]),
+                tracked, frame_raw_count = self._process_frame_detections(
+                    frame_bgr, frame_idx, video_time_s, timings
                 )
-                timings.letterbox_ms += (time.perf_counter() - t1) * 1000.0
-
-                t2 = time.perf_counter()
-                raw_dets = self._detector.detect(frame_bgr, frame_idx, meta={"video_time_s": video_time_s})
-                timings.detect_ms += (time.perf_counter() - t2) * 1000.0
-                raw_count += len(raw_dets)
-
-                t3 = time.perf_counter()
-                nms_dets = self._apply_nms(raw_dets)
-                timings.nms_ms += (time.perf_counter() - t3) * 1000.0
-
-                t4 = time.perf_counter()
-                tracked = self._tracker.update(nms_dets)
-                timings.track_ms += (time.perf_counter() - t4) * 1000.0
+                raw_count += frame_raw_count
                 tracked_by_frame[frame_idx] = tracked
 
-                # Vectorised batch georeferencing per frame
                 t5 = time.perf_counter()
-                pose = poses.get(frame_idx)
-                frame_georefs: list[GeorefDetection] = []
-                if pose is not None and tracked:
-                    uv_batch = np.array([td.center_px for td in tracked], dtype=np.float64)
-                    geo_results = pixels_to_ground_batch(
-                        uv_batch,
-                        pose=pose,
-                        camera=camera,
-                        max_range_m=self._max_range_m,
-                    )
-                    ts_utc = (BASE_MISSION_TIME_UTC + timedelta(seconds=pose.t_s)).isoformat().replace(
-                        "+00:00", "Z"
-                    )
-                    for td, geo_res in zip(tracked, geo_results):
-                        det_seq += 1
-                        frame_georefs.append(
-                            GeorefDetection(
-                                id=f"RAW-{det_seq:04d}",
-                                class_name=td.class_name,
-                                confidence=td.confidence,
-                                bbox_px=td.bbox_px,
-                                frame_index=frame_idx,
-                                video_time_s=pose.t_s,
-                                timestamp_utc=ts_utc,
-                                source=td.source,
-                                track_id=td.track_id,
-                                lat_deg=round(float(geo_res.lat_deg), 7),
-                                lon_deg=round(float(geo_res.lon_deg), 7),
-                                georef=GeorefMetadata(
-                                    method="pinhole_flat_ground",
-                                    altitude_agl_m=pose.rel_alt_m,
-                                    pose_id=pose.pose_id,
-                                ),
-                                provenance=provenance,
-                                backend=td.backend,
-                            )
-                        )
+                frame_georefs, det_seq = self._georef_frame_detections(
+                    tracked=tracked,
+                    pose=poses.get(frame_idx),
+                    camera=camera,
+                    frame_idx=frame_idx,
+                    provenance=provenance,
+                    det_seq=det_seq,
+                )
                 timings.georef_ms += (time.perf_counter() - t5) * 1000.0
                 georef_all.extend(frame_georefs)
 
-                t6 = time.perf_counter()
-                for gd in frame_georefs:
-                    line = json.dumps(model_to_dict(gd), separators=(",", ":"))
-                    ring_buffer.append(line)
-                    if out_fh is not None:
-                        out_fh.write(line + "\n")
-                timings.jsonl_ms += (time.perf_counter() - t6) * 1000.0
+                self._record_jsonl(frame_georefs, ring_buffer, out_fh, timings)
         finally:
             if out_fh is not None:
                 out_fh.close()
@@ -233,6 +183,98 @@ class EdgePipeline:
             timings_ms=timings,
             jsonl_buffer_tail=list(ring_buffer),
         )
+
+    def _process_frame_detections(
+        self,
+        frame_bgr: np.ndarray,
+        frame_idx: int,
+        video_time_s: float,
+        timings: StageTimingsMs,
+    ) -> tuple[list[TrackedDetection], int]:
+        t1 = time.perf_counter()
+        letterbox_image(
+            frame_bgr,
+            target_size=(self._input_size[0], self._input_size[1]),
+        )
+        timings.letterbox_ms += (time.perf_counter() - t1) * 1000.0
+
+        t2 = time.perf_counter()
+        raw_dets = self._detector.detect(
+            frame_bgr, frame_idx, meta={"video_time_s": video_time_s}
+        )
+        timings.detect_ms += (time.perf_counter() - t2) * 1000.0
+
+        t3 = time.perf_counter()
+        nms_dets = self._apply_nms(raw_dets)
+        timings.nms_ms += (time.perf_counter() - t3) * 1000.0
+
+        t4 = time.perf_counter()
+        tracked = self._tracker.update(nms_dets)
+        timings.track_ms += (time.perf_counter() - t4) * 1000.0
+        return tracked, len(raw_dets)
+
+    def _georef_frame_detections(
+        self,
+        *,
+        tracked: list[TrackedDetection],
+        pose: Any,
+        camera: Any,
+        frame_idx: int,
+        provenance: str,
+        det_seq: int,
+    ) -> tuple[list[GeorefDetection], int]:
+        if pose is None or not tracked:
+            return [], det_seq
+        uv_batch = np.array([td.center_px for td in tracked], dtype=np.float64)
+        geo_results = pixels_to_ground_batch(
+            uv_batch,
+            pose=pose,
+            camera=camera,
+            max_range_m=self._max_range_m,
+        )
+        ts_iso = (BASE_MISSION_TIME_UTC + timedelta(seconds=pose.t_s)).isoformat()
+        ts_utc = ts_iso.replace("+00:00", "Z")
+        frame_georefs: list[GeorefDetection] = []
+        for td, geo_res in zip(tracked, geo_results, strict=True):
+            det_seq += 1
+            frame_georefs.append(
+                GeorefDetection(
+                    id=f"RAW-{det_seq:04d}",
+                    class_name=td.class_name,
+                    confidence=td.confidence,
+                    bbox_px=td.bbox_px,
+                    frame_index=frame_idx,
+                    video_time_s=pose.t_s,
+                    timestamp_utc=ts_utc,
+                    source=td.source,
+                    track_id=td.track_id,
+                    lat_deg=round(float(geo_res.lat_deg), 7),
+                    lon_deg=round(float(geo_res.lon_deg), 7),
+                    georef=GeorefMetadata(
+                        method="pinhole_flat_ground",
+                        altitude_agl_m=pose.rel_alt_m,
+                        pose_id=pose.pose_id,
+                    ),
+                    provenance=provenance,
+                    backend=td.backend,
+                )
+            )
+        return frame_georefs, det_seq
+
+    @staticmethod
+    def _record_jsonl(
+        frame_georefs: list[GeorefDetection],
+        ring_buffer: deque[str],
+        out_fh: Any,
+        timings: StageTimingsMs,
+    ) -> None:
+        t6 = time.perf_counter()
+        for gd in frame_georefs:
+            line = json.dumps(model_to_dict(gd), separators=(",", ":"))
+            ring_buffer.append(line)
+            if out_fh is not None:
+                out_fh.write(line + "\n")
+        timings.jsonl_ms += (time.perf_counter() - t6) * 1000.0
 
     def _apply_nms(self, detections: list[RawDetection]) -> list[RawDetection]:
         if len(detections) <= 1:

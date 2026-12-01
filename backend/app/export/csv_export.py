@@ -43,10 +43,10 @@ _FORMULA_PREFIXES = ("=", "+", "-", "@", "\t", "\r")
 
 
 def neutralize_csv_cell(value: object) -> str:
-    """Neutralize spreadsheet formula injection on string values while preserving numeric scalars."""
+    """Neutralize spreadsheet formula injection on strings while preserving numeric scalars."""
     if value is None:
         return ""
-    if isinstance(value, (int, float)):
+    if isinstance(value, int | float):
         return str(value)
     text = str(value)
     if text and text[0] in _FORMULA_PREFIXES:

@@ -99,7 +99,7 @@ def _compute_cdf_points(errors_m: np.ndarray, num_points: int = 25) -> list[dict
     quantiles = np.quantile(errors_m, probs)
     return [
         {"error_m": round(float(q), 3), "cdf": round(float(p), 4)}
-        for q, p in zip(quantiles, probs)
+        for q, p in zip(quantiles, probs, strict=True)
     ]
 
 
@@ -144,7 +144,7 @@ def _simulate_condition(
     roll_sigma = float(noise_model["roll_sigma_deg"])
     px_sigma = float(noise_model["pixel_sigma_px"])
 
-    # Horizontal GNSS noise split isotropically across East and North (1-sigma radial RMS = gnss_h_sigma)
+    # Horizontal GNSS noise split isotropically across East/North (1-sigma RMS = gnss_h_sigma)
     axis_h_sigma = gnss_h_sigma / math.sqrt(2.0)
     err_east_uav = rng.normal(0.0, axis_h_sigma, size=trials)
     err_north_uav = rng.normal(0.0, axis_h_sigma, size=trials)

@@ -11,8 +11,8 @@ import json
 from pathlib import Path
 from typing import Any
 
-from scipy.optimize import linear_sum_assignment
 import numpy as np
+from scipy.optimize import linear_sum_assignment
 
 from backend.app.agents.base import BaseAgent
 from backend.app.agents.llm import LLMClientProtocol, NoKeyLLMClient, wrap_untrusted_data
@@ -27,15 +27,19 @@ PROMPT_PATH = Path(__file__).resolve().parent / "prompts" / "response_planner.md
 def build_template_rationale(assignment: dict[str, Any]) -> str:
     """Deterministic, fully grounded template rationale referencing only verified facts."""
     return (
-        f"Assigned {assignment['unit_name']} ({assignment['unit_id']}, mobility={assignment['mobility']}, "
-        f"capacity={assignment['capacity_people']}) to {assignment['zone_id']} "
-        f"(priority score {assignment['zone_score']:.2f}, estimated exposed={assignment['zone_exposed_people']}, "
-        f"assigned coverage={assignment['assigned_people']}) via {assignment['route_distance_m']:.0f} m "
+        f"Assigned {assignment['unit_name']} ({assignment['unit_id']}, "
+        f"mobility={assignment['mobility']}, capacity={assignment['capacity_people']}) "
+        f"to {assignment['zone_id']} (priority score {assignment['zone_score']:.2f}, "
+        f"estimated exposed={assignment['zone_exposed_people']}, "
+        f"assigned coverage={assignment['assigned_people']}) "
+        f"via {assignment['route_distance_m']:.0f} m "
         f"route with ETA {assignment['eta_min']:.1f} min."
     )
 
 
-def build_facts_payload(assignments: list[dict[str, Any]], blocked_road_ids: list[str]) -> dict[str, Any]:
+def build_facts_payload(
+    assignments: list[dict[str, Any]], blocked_road_ids: list[str]
+) -> dict[str, Any]:
     """Build deterministic numeric facts payload used both in prompts and verifier grounding."""
     return {
         "blocked_road_count": len(blocked_road_ids),
@@ -145,9 +149,13 @@ class ResponsePlannerAgent(BaseAgent):
                 if applied > 0:
                     rationale_source = "gemini"
                     mode = "gemini"
-                    notes = f"Gemini rationales drafted for {applied} assignment(s) ({llm_res.model})."
+                    notes = (
+                        f"Gemini rationales drafted for {applied} assignment(s) ({llm_res.model})."
+                    )
             else:
-                notes = f"LLM degraded ({llm_res.error_category}); using labelled template rationales."
+                notes = (
+                    f"LLM degraded ({llm_res.error_category}); using labelled template rationales."
+                )
 
         state.assignments = assignments
         state.rationale_source = "gemini" if rationale_source == "gemini" else "template"
@@ -258,7 +266,7 @@ def _fallback_assign_resources(
 
     row_ind, col_ind = linear_sum_assignment(cost_matrix)
     assignments: list[dict[str, Any]] = []
-    for i, j in zip(row_ind.tolist(), col_ind.tolist()):
+    for i, j in zip(row_ind.tolist(), col_ind.tolist(), strict=True):
         if cost_matrix[i, j] >= infeasible_cost:
             continue
         u = units[i]

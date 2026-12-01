@@ -217,7 +217,7 @@ class RoadGraph:
     def multi_source_dijkstra(
         self, depot_nodes: list[str]
     ) -> dict[str, dict[str, Any]]:
-        """Run multi-source Dijkstra from depot_nodes, returning shortest time/distance per reachable node."""
+        """Run multi-source Dijkstra from depot_nodes for shortest time/distance per node."""
         valid_sources = [n for n in depot_nodes if n in self.node_coords]
         if not valid_sources:
             return {}

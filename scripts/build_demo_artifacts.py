@@ -52,7 +52,8 @@ def main() -> int:
         f"Demo artifacts verified: run_id={result.run_id}, "
         f"features={feature_count}, csv_rows={len(csv_lines) - 1}, "
         f"video_bytes={video_path.stat().st_size}, "
-        f"eval_met={eval_summary.get('conditions_met', 'n/a')}/{eval_summary.get('conditions_total', 'n/a')}"
+        f"eval_met={eval_summary.get('conditions_met', 'n/a')}/"
+        f"{eval_summary.get('conditions_total', 'n/a')}"
     )
     return 0
 

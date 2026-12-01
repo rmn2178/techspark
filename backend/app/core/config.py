@@ -42,7 +42,9 @@ class GcpSecretManagerStore:
         try:
             from google.cloud import secretmanager  # type: ignore[import-not-found]
         except ImportError:
-            logger.warning("google-cloud-secret-manager not installed; skipping Secret Manager lookup")
+            logger.warning(
+                "google-cloud-secret-manager not installed; skipping Secret Manager lookup"
+            )
             return None
         client = secretmanager.SecretManagerServiceClient()
         name = f"projects/{project_id}/secrets/{secret_name}/versions/latest"

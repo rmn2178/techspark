@@ -1,6 +1,6 @@
 """Lightweight multi-frame IoU object tracker assigning persistent track IDs.
 
-Inputs/Outputs: Stateful IoUTracker consuming per-frame RawDetections and emitting TrackedDetections.
+Inputs/Outputs: Stateful IoUTracker turning per-frame RawDetections into TrackedDetections.
 Conventions: Greedy highest-IoU matching constrained to matching object classes.
 """
 

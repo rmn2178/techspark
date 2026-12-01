@@ -1,4 +1,4 @@
-"""Unit tests for core config, Secret Manager mock, log redaction, and FastAPI security middleware."""
+"""Unit tests for core config, Secret Manager, log redaction, and FastAPI security middleware."""
 
 from __future__ import annotations
 
@@ -130,7 +130,9 @@ class TestCoreAndSecurity(unittest.TestCase):
             self.assertEqual(r_run.status_code, 200)
             run_id = r_run.json()["run_id"]
 
-            r_range = client.get(f"/api/v1/runs/{run_id}/video.mp4", headers={"Range": "bytes=0-1023"})
+            r_range = client.get(
+                f"/api/v1/runs/{run_id}/video.mp4", headers={"Range": "bytes=0-1023"}
+            )
             self.assertEqual(r_range.status_code, 206)
             self.assertEqual(len(r_range.content), 1024)
             self.assertTrue(r_range.headers["content-range"].startswith("bytes 0-1023/"))

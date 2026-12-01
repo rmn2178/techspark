@@ -11,7 +11,7 @@ import os
 import platform
 import resource
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -51,7 +51,7 @@ def run_benchmark(
     peak_rss_mb = _peak_rss_mb()
 
     summary: dict[str, Any] = {
-        "timestamp_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "timestamp_utc": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "machine": {
             "os": f"{platform.system()} {platform.release()}",
             "arch": platform.machine(),
@@ -95,8 +95,10 @@ def render_benchmarks_markdown(summary: dict[str, Any]) -> str:
     lines = [
         "# Edge Pipeline Benchmarks",
         "",
-        "Measured on the host machine listed below using the simulated demo clip (`data/demo/uav/mission_clip.mp4`).",
-        "The `jetson` profile in `configs/edge_profiles.yaml` is **not tested on physical Jetson hardware** (`tested_on_device: false`).",
+        "Measured on the host machine listed below using the simulated demo clip "
+        "(`data/demo/uav/mission_clip.mp4`).",
+        "The `jetson` profile in `configs/edge_profiles.yaml` is "
+        "**not tested on physical Jetson hardware** (`tested_on_device: false`).",
         "",
         "## Host Environment",
         "",

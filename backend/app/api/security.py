@@ -1,4 +1,4 @@
-"""Security middlewares, per-IP token-bucket rate limiter, body-size guard, and central error handler.
+"""Security middlewares, per-IP rate limiter, body-size guard, and central error handler.
 
 Inputs/Outputs: FastAPI/Starlette middlewares enforcing strict CSP, HSTS, COOP/CORP, rate limiting
 (429 + Retry-After), body-size cap (413), request ID propagation, and stack-trace-free errors.

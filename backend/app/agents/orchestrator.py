@@ -83,7 +83,11 @@ class MissionOrchestrator:
     ) -> str:
         """Compute deterministic content-hash run_id from mission inputs and configuration."""
         sat_meta_path = self._demo_dir / "satellite" / "metadata.json"
-        sat_meta = json.loads(sat_meta_path.read_text(encoding="utf-8")) if sat_meta_path.is_file() else {}
+        sat_meta = (
+            json.loads(sat_meta_path.read_text(encoding="utf-8"))
+            if sat_meta_path.is_file()
+            else {}
+        )
         payload = {
             "demo_dir": str(self._demo_dir.name),
             "before": sat_meta.get("before_timestamp_utc", ""),
@@ -122,7 +126,8 @@ class MissionOrchestrator:
             if cached is not None:
                 return cached
 
-        sat_meta = json.loads((self._demo_dir / "satellite" / "metadata.json").read_text(encoding="utf-8"))
+        sat_meta_path = self._demo_dir / "satellite" / "metadata.json"
+        sat_meta = json.loads(sat_meta_path.read_text(encoding="utf-8"))
         aoi_data = json.loads((self._demo_dir / "aoi.geojson").read_text(encoding="utf-8"))
         mission_name = str(
             aoi_data.get("properties", {}).get("scenario", "Adyar Sector Flood (Simulated)")

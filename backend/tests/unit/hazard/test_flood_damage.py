@@ -1,4 +1,4 @@
-"""Unit tests for backend/app/hazard/ (SAR flood mask, building inundation exposure, road blocking)."""
+"""Unit tests for backend/app/hazard/ (SAR flood mask, building exposure, road blocking)."""
 
 from __future__ import annotations
 
@@ -95,12 +95,16 @@ class TestFloodAndDamage(unittest.TestCase):
             "features": [
                 {
                     "type": "Feature",
-                    "properties": {"id": "R_PASS", "u": "N0", "v": "N1", "length_m": 100.0, "speed_kmh": 40.0},
+                    "properties": {
+                        "id": "R_PASS", "u": "N0", "v": "N1", "length_m": 100.0, "speed_kmh": 40.0
+                    },
                     "geometry": {"type": "LineString", "coordinates": [[0.95, 0.5], [1.95, 0.5]]},
                 },
                 {
                     "type": "Feature",
-                    "properties": {"id": "R_BLOCK", "u": "N1", "v": "N2", "length_m": 100.0, "speed_kmh": 40.0},
+                    "properties": {
+                        "id": "R_BLOCK", "u": "N1", "v": "N2", "length_m": 100.0, "speed_kmh": 40.0
+                    },
                     "geometry": {"type": "LineString", "coordinates": [[0.2, 0.5], [1.2, 0.5]]},
                 },
             ],

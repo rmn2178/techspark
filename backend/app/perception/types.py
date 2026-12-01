@@ -1,7 +1,7 @@
 """Typed data models for UAV object detection, tracking, and georeferencing.
 
 Inputs/Outputs: Pydantic StrictModel definitions shared across perception, edge, agents, and export.
-Conventions: Pixel boxes use [x1, y1, x2, y2] in image coordinates; angles in degrees; altitudes in metres.
+Conventions: Pixel boxes use [x1, y1, x2, y2]; angles in degrees; altitudes in metres.
 """
 
 from __future__ import annotations

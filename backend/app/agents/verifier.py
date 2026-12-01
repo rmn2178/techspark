@@ -30,7 +30,7 @@ _NUMBER_RE = re.compile(r"(?<![A-Za-z0-9_\-])\d+(?:\.\d+)?(?![A-Za-z0-9_])")
 
 
 def extract_numbers(text: str) -> list[float]:
-    """Extract standalone numeric literals from rationale text (ignoring IDs like Z-01 or UNIT-01)."""
+    """Extract standalone numeric literals from rationale text (ignoring IDs like Z-01/UNIT-01)."""
     return [float(m.group(0)) for m in _NUMBER_RE.finditer(text)]
 
 
@@ -41,7 +41,7 @@ def collect_allowed_fact_numbers(facts_payload: dict[str, Any]) -> set[float]:
     def _walk(obj: Any) -> None:
         if isinstance(obj, bool):
             return
-        if isinstance(obj, (int, float)):
+        if isinstance(obj, int | float):
             nums.add(float(obj))
             nums.add(float(round(obj)))
         elif isinstance(obj, dict):
@@ -55,7 +55,9 @@ def collect_allowed_fact_numbers(facts_payload: dict[str, Any]) -> set[float]:
     return nums
 
 
-def find_ungrounded_numbers(text: str, allowed_numbers: set[float], tol: float = 0.11) -> list[float]:
+def find_ungrounded_numbers(
+    text: str, allowed_numbers: set[float], tol: float = 0.11
+) -> list[float]:
     """Return any numbers in rationale text that do not match a value in the facts payload."""
     bad: list[float] = []
     for num in extract_numbers(text):
@@ -64,17 +66,7 @@ def find_ungrounded_numbers(text: str, allowed_numbers: set[float], tol: float =
     return bad
 
 
-def verify_plan_invariants(
-    assignments: list[dict[str, Any]],
-    blocked_road_ids: list[str],
-    facts_payload: dict[str, Any],
-) -> tuple[bool, list[VerifierCheck]]:
-    """Run all 5 deterministic verification checks over a set of resource assignments."""
-    blocked_set = set(blocked_road_ids)
-    allowed_nums = collect_allowed_fact_numbers(facts_payload)
-    checks: list[VerifierCheck] = []
-
-    # 1. No unit double-assigned
+def _check_unique_units(assignments: list[dict[str, Any]]) -> VerifierCheck:
     seen_units: set[str] = set()
     duplicates: list[str] = []
     for a in assignments:
@@ -82,52 +74,57 @@ def verify_plan_invariants(
         if uid in seen_units:
             duplicates.append(uid)
         seen_units.add(uid)
-    checks.append(
-        VerifierCheck(
-            name="no_unit_double_assigned",
-            passed=len(duplicates) == 0,
-            detail="All assigned units are unique."
+    return VerifierCheck(
+        name="no_unit_double_assigned",
+        passed=len(duplicates) == 0,
+        detail=(
+            "All assigned units are unique."
             if not duplicates
-            else f"Duplicate unit assignment detected: {', '.join(sorted(set(duplicates)))}",
-        )
+            else f"Duplicate unit assignment detected: {', '.join(sorted(set(duplicates)))}"
+        ),
     )
 
-    # 2. Capacity respected
+
+def _check_capacity(assignments: list[dict[str, Any]]) -> VerifierCheck:
     cap_violations: list[str] = []
     for a in assignments:
         cap = int(a["capacity_people"])
         assigned = int(a["assigned_people"])
         if assigned > cap or assigned < 0:
             cap_violations.append(f"{a['unit_id']}({assigned}>{cap})")
-    checks.append(
-        VerifierCheck(
-            name="capacity_respected",
-            passed=len(cap_violations) == 0,
-            detail="Every unit assignment respects capacity_people."
+    return VerifierCheck(
+        name="capacity_respected",
+        passed=len(cap_violations) == 0,
+        detail=(
+            "Every unit assignment respects capacity_people."
             if not cap_violations
-            else f"Capacity exceeded: {', '.join(cap_violations)}",
-        )
+            else f"Capacity exceeded: {', '.join(cap_violations)}"
+        ),
     )
 
-    # 3. No road unit routed over a blocked road edge
+
+def _check_no_blocked_roads(
+    assignments: list[dict[str, Any]], blocked_set: set[str]
+) -> VerifierCheck:
     road_violations: list[str] = []
     for a in assignments:
         if str(a.get("mobility", "")) == "road":
-            used_roads = set(str(r) for r in a.get("route_road_ids", []))
+            used_roads = {str(r) for r in a.get("route_road_ids", [])}
             overlap = sorted(used_roads & blocked_set)
             if overlap:
                 road_violations.append(f"{a['unit_id']}->{','.join(overlap)}")
-    checks.append(
-        VerifierCheck(
-            name="no_blocked_road_used",
-            passed=len(road_violations) == 0,
-            detail="No road-mobility unit traverses a blocked road segment."
+    return VerifierCheck(
+        name="no_blocked_road_used",
+        passed=len(road_violations) == 0,
+        detail=(
+            "No road-mobility unit traverses a blocked road segment."
             if not road_violations
-            else f"Blocked road traversal detected: {', '.join(road_violations)}",
-        )
+            else f"Blocked road traversal detected: {', '.join(road_violations)}"
+        ),
     )
 
-    # 4. ETA recomputed within tolerance
+
+def _check_eta_tolerance(assignments: list[dict[str, Any]]) -> VerifierCheck:
     eta_violations: list[str] = []
     for a in assignments:
         dist_m = float(a.get("route_distance_m", 0.0))
@@ -142,33 +139,52 @@ def verify_plan_invariants(
             eta_violations.append(
                 f"{a['unit_id']}(reported={reported_eta:.1f}m vs expected={expected_eta:.1f}m)"
             )
-    checks.append(
-        VerifierCheck(
-            name="eta_within_tolerance",
-            passed=len(eta_violations) == 0,
-            detail="All ETAs match recomputed distance/speed within tolerance."
+    return VerifierCheck(
+        name="eta_within_tolerance",
+        passed=len(eta_violations) == 0,
+        detail=(
+            "All ETAs match recomputed distance/speed within tolerance."
             if not eta_violations
-            else f"ETA mismatch: {', '.join(eta_violations)}",
-        )
+            else f"ETA mismatch: {', '.join(eta_violations)}"
+        ),
     )
 
-    # 5. Every number in any Gemini rationale appears in facts payload
+
+def _check_rationale_numbers(
+    assignments: list[dict[str, Any]], allowed_nums: set[float]
+) -> VerifierCheck:
     num_violations: list[str] = []
     for a in assignments:
         if a.get("rationale_source") == "gemini":
             bad = find_ungrounded_numbers(str(a.get("rationale", "")), allowed_nums)
             if bad:
                 num_violations.append(f"{a['unit_id']}:{bad}")
-    checks.append(
-        VerifierCheck(
-            name="rationale_numbers_grounded",
-            passed=len(num_violations) == 0,
-            detail="All numbers in rationales match verified deterministic facts."
+    return VerifierCheck(
+        name="rationale_numbers_grounded",
+        passed=len(num_violations) == 0,
+        detail=(
+            "All numbers in rationales match verified deterministic facts."
             if not num_violations
-            else f"Ungrounded numbers in Gemini rationale: {', '.join(num_violations)}",
-        )
+            else f"Ungrounded numbers in Gemini rationale: {', '.join(num_violations)}"
+        ),
     )
 
+
+def verify_plan_invariants(
+    assignments: list[dict[str, Any]],
+    blocked_road_ids: list[str],
+    facts_payload: dict[str, Any],
+) -> tuple[bool, list[VerifierCheck]]:
+    """Run all 5 deterministic verification checks over a set of resource assignments."""
+    blocked_set = set(blocked_road_ids)
+    allowed_nums = collect_allowed_fact_numbers(facts_payload)
+    checks = [
+        _check_unique_units(assignments),
+        _check_capacity(assignments),
+        _check_no_blocked_roads(assignments, blocked_set),
+        _check_eta_tolerance(assignments),
+        _check_rationale_numbers(assignments, allowed_nums),
+    ]
     all_passed = all(c.passed for c in checks)
     return all_passed, checks
 
@@ -183,14 +199,22 @@ class VerifierAgent(BaseAgent):
         self._llm: LLMClientProtocol = llm_client or NoKeyLLMClient()
 
     def _execute(self, state: MissionState) -> dict[str, Any]:
-        facts = state.facts_payload or build_facts_payload(state.assignments, state.blocked_road_ids)
-        all_passed, checks = verify_plan_invariants(state.assignments, state.blocked_road_ids, facts)
+        facts = state.facts_payload or build_facts_payload(
+            state.assignments, state.blocked_road_ids
+        )
+        all_passed, checks = verify_plan_invariants(
+            state.assignments, state.blocked_road_ids, facts
+        )
 
         retries_used = 0
         rationale_check = next(c for c in checks if c.name == "rationale_numbers_grounded")
 
         # If ONLY Gemini rationale number-grounding failed, retry at most MAX_LLM_RETRIES times
-        while not rationale_check.passed and retries_used < MAX_LLM_RETRIES and self._llm.mode == "gemini":
+        while (
+            not rationale_check.passed
+            and retries_used < MAX_LLM_RETRIES
+            and self._llm.mode == "gemini"
+        ):
             retries_used += 1
             system_prompt = PROMPT_PATH.read_text(encoding="utf-8")
             user_prompt = build_planner_user_prompt(
@@ -211,7 +235,9 @@ class VerifierAgent(BaseAgent):
                     if isinstance(txt, str) and txt.strip():
                         a["rationale"] = txt.strip()
                         a["rationale_source"] = "gemini"
-            all_passed, checks = verify_plan_invariants(state.assignments, state.blocked_road_ids, facts)
+            all_passed, checks = verify_plan_invariants(
+                state.assignments, state.blocked_road_ids, facts
+            )
             rationale_check = next(c for c in checks if c.name == "rationale_numbers_grounded")
 
         # Final deterministic fallback to labelled template rationale if Gemini still ungrounded
@@ -221,7 +247,9 @@ class VerifierAgent(BaseAgent):
                     a["rationale"] = build_template_rationale(a)
                     a["rationale_source"] = "template"
             state.rationale_source = "template"
-            all_passed, checks = verify_plan_invariants(state.assignments, state.blocked_road_ids, facts)
+            all_passed, checks = verify_plan_invariants(
+                state.assignments, state.blocked_road_ids, facts
+            )
 
         # Attach per-assignment check summary
         check_summary = {c.name: c.passed for c in checks}
@@ -256,7 +284,9 @@ class VerifierAgent(BaseAgent):
                 "checks": check_summary,
             },
             "verifier_passed": all_passed,
-            "notes": "All deterministic constraints verified."
-            if all_passed
-            else "One or more deterministic plan constraints failed.",
+            "notes": (
+                "All deterministic constraints verified."
+                if all_passed
+                else "One or more deterministic plan constraints failed."
+            ),
         }

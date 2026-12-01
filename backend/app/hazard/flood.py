@@ -86,7 +86,7 @@ def compute_flood_mask(
     before_water = before_filt <= water_thresh_db
     diff_db = after_filt - before_filt
 
-    # Newly inundated pixels: water in 'after', not permanent water in 'before', and backscatter dropped
+    # Newly inundated: water in 'after', not permanent water in 'before', backscatter dropped
     flood_mask = after_water & (~before_water) & (diff_db <= change_thresh_db)
     return np.asarray(flood_mask, dtype=bool)
 

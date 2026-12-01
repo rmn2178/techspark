@@ -47,7 +47,9 @@ class ReferenceCVDetector:
         final: list[RawDetection] = []
         for cls_name in ("person", "vehicle", "building"):
             cls_dets = [
-                d for d in candidates if d.class_name == cls_name and d.confidence >= self._conf_thresh
+                d
+                for d in candidates
+                if d.class_name == cls_name and d.confidence >= self._conf_thresh
             ]
             if not cls_dets:
                 continue

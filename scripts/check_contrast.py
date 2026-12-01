@@ -116,15 +116,21 @@ def main() -> int:
                 fg_hex = palette.get(fg_var)
                 bg_hex = palette.get(bg_var)
                 if not fg_hex or not bg_hex:
-                    failures.append(f"{rel_path} [{theme_name}] missing token: {fg_var} or {bg_var}")
-                    print(f"| {theme_name} | {role} | `{fg_var}` | `{bg_var}` | N/A | {min_ratio:.1f}:1 | FAIL |")
+                    failures.append(
+                        f"{rel_path} [{theme_name}] missing token: {fg_var} or {bg_var}"
+                    )
+                    print(
+                        f"| {theme_name} | {role} | `{fg_var}` | `{bg_var}` | "
+                        f"N/A | {min_ratio:.1f}:1 | FAIL |"
+                    )
                     continue
                 ratio = contrast_ratio(fg_hex, bg_hex)
                 passed = ratio >= min_ratio
                 status = "PASS" if passed else "FAIL"
                 if not passed:
                     failures.append(
-                        f"{rel_path} [{theme_name}] {role} ({fg_var}={fg_hex} on {bg_var}={bg_hex}): "
+                        f"{rel_path} [{theme_name}] {role} "
+                        f"({fg_var}={fg_hex} on {bg_var}={bg_hex}): "
                         f"{ratio:.2f}:1 < {min_ratio:.1f}:1"
                     )
                 print(
