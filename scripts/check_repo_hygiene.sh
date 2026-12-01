@@ -45,8 +45,17 @@ if [ -n "$SECRETS" ]; then
   FAIL=1
 fi
 
-# 5. Repository size under 10 MB (10240 KB)
-SIZE_KB=$(du -sk --exclude=.git --exclude=__pycache__ . | awk '{print $1}')
+# 5. Repository size under 10 MB (10240 KB), excluding .git and ephemeral tool caches
+SIZE_KB=$(du -sk \
+  --exclude=.git \
+  --exclude=__pycache__ \
+  --exclude=.mypy_cache \
+  --exclude=.pytest_cache \
+  --exclude=.ruff_cache \
+  --exclude=.hypothesis \
+  --exclude=.coverage \
+  --exclude=coverage.xml \
+  . | awk '{print $1}')
 if [ "$SIZE_KB" -ge 10240 ]; then
   echo "FAIL: repository size ${SIZE_KB} KB exceeds 10240 KB (10 MB) limit"
   FAIL=1
