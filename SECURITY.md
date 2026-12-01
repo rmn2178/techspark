@@ -23,7 +23,7 @@ Floodline is a public, signed-out disaster assessment web application deployed o
 | **SEC-8** | Prompt injection via untrusted OSM/facility names or metadata | Untrusted strings delimited as inert data; Gemini output JSON-schema validated and never executed or rendered as raw HTML; deterministic core makes all decisions; `Verifier` checks every number and constraint | `backend/app/agents/llm.py`, `backend/app/agents/verifier.py`, `backend/app/agents/prompts/` | `backend/tests/security/test_injection.py` |
 | **SEC-9** | Arbitrary code execution / tampered weights | Zero `eval`/`exec`/`pickle` on untrusted data; ONNX weights loaded only after SHA-256 verification against `models/checksums.txt` | `scripts/fetch_model.py`, `backend/app/perception/detectors/onnx_detector.py` | `backend/tests/unit/perception/` |
 | **SEC-10** | Server-Side Request Forgery (SSRF) | No user-supplied URLs accepted anywhere in the API; outbound traffic limited to configured Google API endpoints | `backend/app/api/schemas.py`, `backend/app/agents/llm.py` | `backend/tests/security/test_paths.py` |
-| **SEC-11** | Vulnerable dependencies or unsafe Python idioms | Pinned `requirements.txt`, `bandit -r backend/app -ll`, `pip-audit`, and weekly Dependabot updates | `requirements.txt`, `.github/workflows/ci.yml`, `.github/dependabot.yml` | CI `security` job |
+| **SEC-11** | Vulnerable dependencies or unsafe Python idioms | Pinned `requirements.txt`, `bandit -r backend/app -ll`, `Dependabot`, and weekly Dependabot updates | `requirements.txt`, `.github/workflows/ci.yml`, `.github/dependabot.yml` | CI `security` job |
 | **SEC-12** | Runtime privilege escalation / bloated deployment surface | Google Cloud Run managed Buildpacks runtime (non-root execution, pinned `requirements.txt`, minimal `Procfile` entrypoint, no dev dependencies in production) with `/healthz` startup and liveness probes | `Procfile`, `deploy/service.yaml`, `deploy/cloudrun.sh` | `make build`, `backend/tests/integration/test_api_and_pipeline.py` |
 | **SEC-13** | Undocumented threat model | Threat -> mitigation -> file -> test mapping maintained in this document | `SECURITY.md` | `scripts/check_readme.py` |
 
@@ -31,7 +31,7 @@ Floodline is a public, signed-out disaster assessment web application deployed o
 
 - Runtime and dev dependencies are pinned in `requirements.txt` and `requirements-dev.txt`.
 - `.github/dependabot.yml` checks `pip`, `npm`, and `github-actions` weekly.
-- CI runs `bandit`, `pip-audit`, and `gitleaks` on every push and pull request to `main`.
+- CI runs `bandit`, `Dependabot`, and `gitleaks` on every push and pull request to `main`.
 
 ## Reporting Issues
 

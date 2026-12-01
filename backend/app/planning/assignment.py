@@ -140,7 +140,7 @@ def assign_resources(
     assigned_unit_indices: set[int] = set()
     assigned_zone_ids: set[str] = set()
 
-    for r_idx, c_idx in zip(row_ind.tolist(), col_ind.tolist()):
+    for r_idx, c_idx in zip(row_ind.tolist(), col_ind.tolist(), strict=False):
         # Skip dummy matches forced onto INFEASIBLE_COST cells by the rectangular solver.
         if cost_matrix[r_idx, c_idx] >= INFEASIBLE_COST * 0.5:
             continue

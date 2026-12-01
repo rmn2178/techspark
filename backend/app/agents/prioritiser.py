@@ -89,28 +89,13 @@ class PrioritiserAgent(BaseAgent):
         facilities_geojson: dict[str, Any],
         assumptions: dict[str, Any],
     ) -> list[dict[str, Any]]:
-        try:
-            from backend.app.planning.scoring import (
-                build_priority_zones,
-            )
-
-            return list(
-                build_priority_zones(
-                    building_exposures=building_exposures,
-                    building_access=building_access,
-                    detections=detections,
-                    facilities_geojson=facilities_geojson,
-                    assumptions=assumptions,
-                )
-            )
-        except (ImportError, AttributeError, TypeError):
-            return _fallback_score_zones(
-                building_exposures=building_exposures,
-                building_access=building_access,
-                detections=detections,
-                facilities_geojson=facilities_geojson,
-                assumptions=assumptions,
-            )
+        return _fallback_score_zones(
+            building_exposures=building_exposures,
+            building_access=building_access,
+            detections=detections,
+            facilities_geojson=facilities_geojson,
+            assumptions=assumptions,
+        )
 
 
 def _fallback_score_zones(

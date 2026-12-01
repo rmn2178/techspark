@@ -14,13 +14,14 @@ T = TypeVar("T", bound=BaseModel)
 
 PYDANTIC_V2 = hasattr(BaseModel, "model_validate")
 
+if PYDANTIC_V2:
+    from pydantic import ConfigDict
+
 
 class StrictModel(BaseModel):
     """Base Pydantic model rejecting unknown fields in both v1 and v2."""
 
     if PYDANTIC_V2:
-        from pydantic import ConfigDict
-
         model_config = ConfigDict(extra="forbid", populate_by_name=True)
     else:
 

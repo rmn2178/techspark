@@ -41,7 +41,7 @@ class ResponseUnit(StrictModel):
     speed_kmh: float = Field(..., gt=0.0)
     depot_id: str = Field(..., min_length=1)
     depot_node: str = Field(..., min_length=1)
-    depot_lonlat: list[float] = Field(..., min_items=2, max_items=2)
+    depot_lonlat: list[float] = Field(..., min_length=2, max_length=2)
     equipment: list[str] = Field(default_factory=list)
 
 

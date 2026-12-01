@@ -99,7 +99,7 @@ def _compute_cdf_points(errors_m: np.ndarray, num_points: int = 25) -> list[dict
     quantiles = np.quantile(errors_m, probs)
     return [
         {"error_m": round(float(q), 3), "cdf": round(float(p), 4)}
-        for q, p in zip(quantiles, probs)
+        for q, p in zip(quantiles, probs, strict=False)
     ]
 
 

@@ -21,13 +21,13 @@ from __future__ import annotations
 import csv
 import json
 import math
+import subprocess
 from pathlib import Path
 from typing import Any
 
 import cv2
 import imageio_ffmpeg
 import numpy as np
-import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 DEMO = ROOT / "data" / "demo"

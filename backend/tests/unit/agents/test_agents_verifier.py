@@ -10,7 +10,6 @@ from backend.app.agents.orchestrator import MissionOrchestrator
 from backend.app.agents.response_planner import (
     build_facts_payload,
     build_planner_user_prompt,
-    ResponsePlannerAgent,
 )
 from backend.app.agents.state import MissionState
 from backend.app.agents.verifier import VerifierAgent, verify_plan_invariants

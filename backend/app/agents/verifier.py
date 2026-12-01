@@ -36,7 +36,7 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from backend.app.agents.base import BaseAgent
 from backend.app.agents.llm import LLMClientProtocol, NoKeyLLMClient
@@ -87,7 +87,7 @@ def collect_allowed_fact_numbers(facts_payload: dict[str, Any]) -> set[float]:
     def _walk(obj: Any) -> None:
         if isinstance(obj, bool):
             return
-        if isinstance(obj, (int, float)):
+        if isinstance(obj, int | float):
             nums.add(float(obj))
             nums.add(float(round(obj)))
         elif isinstance(obj, dict):
@@ -309,7 +309,7 @@ class VerifierAgent(BaseAgent):
         for a in state.assignments:
             a["constraint_checks"] = dict(check_summary)
 
-        final_source = (
+        final_source: Literal["gemini", "template"] = (
             "gemini"
             if any(a.get("rationale_source") == "gemini" for a in state.assignments)
             else "template"

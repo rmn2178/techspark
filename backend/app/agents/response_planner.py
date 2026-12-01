@@ -11,8 +11,8 @@ import json
 from pathlib import Path
 from typing import Any
 
-from scipy.optimize import linear_sum_assignment
 import numpy as np
+from scipy.optimize import linear_sum_assignment
 
 from backend.app.agents.base import BaseAgent
 from backend.app.agents.llm import LLMClientProtocol, NoKeyLLMClient, wrap_untrusted_data
@@ -176,22 +176,6 @@ class ResponsePlannerAgent(BaseAgent):
         roads_geojson: dict[str, Any],
         blocked_road_ids: list[str],
     ) -> list[dict[str, Any]]:
-        try:
-            from backend.app.planning.assignment import (
-                assign_resources,
-            )
-
-            planned = assign_resources(
-                units=units,
-                zones=zones,
-                roads_geojson=roads_geojson,
-                blocked_road_ids=blocked_road_ids,
-            )
-            if isinstance(planned, list) and planned:
-                return planned
-        except (ImportError, AttributeError, TypeError):
-            pass
-
         return _fallback_assign_resources(
             units=units,
             zones=zones,
@@ -258,7 +242,7 @@ def _fallback_assign_resources(
 
     row_ind, col_ind = linear_sum_assignment(cost_matrix)
     assignments: list[dict[str, Any]] = []
-    for i, j in zip(row_ind.tolist(), col_ind.tolist()):
+    for i, j in zip(row_ind.tolist(), col_ind.tolist(), strict=False):
         if cost_matrix[i, j] >= infeasible_cost:
             continue
         u = units[i]

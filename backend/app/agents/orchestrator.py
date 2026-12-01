@@ -34,7 +34,7 @@ import json
 import tempfile
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from backend.app.agents.damage_analyst import DamageAnalystAgent
 from backend.app.agents.image_interpreter import ImageInterpreterAgent
@@ -203,7 +203,9 @@ class MissionOrchestrator:
         mission_name = str(
             aoi_data.get("properties", {}).get("scenario", "Adyar Sector Flood (Simulated)")
         )
-        provenance = "real" if sat_meta.get("provenance") == "real" else "simulated"
+        provenance: Literal["real", "simulated"] = (
+            "real" if sat_meta.get("provenance") == "real" else "simulated"
+        )
 
         state = MissionState(
             run_id=run_id,

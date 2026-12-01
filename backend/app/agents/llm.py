@@ -99,7 +99,7 @@ class GeminiLLMClient:
         self._cache: BoundedCache[LLMResult] = BoundedCache(max_items=64)
 
     def _cache_key(self, system_prompt: str, user_prompt: str, max_output_tokens: int) -> str:
-        raw = f"{self._model}|{max_output_tokens}|{system_prompt}|{user_prompt}".encode("utf-8")
+        raw = f"{self._model}|{max_output_tokens}|{system_prompt}|{user_prompt}".encode()
         return hashlib.sha256(raw).hexdigest()
 
     def _get_client(self) -> Any:

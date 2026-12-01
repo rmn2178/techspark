@@ -65,9 +65,9 @@ class ReferenceCVDetector:
         g = frame_bgr[:, :, 1].astype(np.int16)
         r = frame_bgr[:, :, 2].astype(np.int16)
         mask = ((r > 175) & (r - b > 110) & (g < 145)).astype(np.uint8) * 255
-        mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+        opened = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
 
-        contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        contours, _ = cv2.findContours(opened, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
         dets: list[RawDetection] = []
         for cnt in contours:
             area = cv2.contourArea(cnt)
@@ -98,9 +98,9 @@ class ReferenceCVDetector:
         g = frame_bgr[:, :, 1]
         r = frame_bgr[:, :, 2]
         mask = ((b > 180) & (g > 180) & (r > 190)).astype(np.uint8) * 255
-        mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
+        opened = cv2.morphologyEx(mask, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
 
-        contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        contours, _ = cv2.findContours(opened, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
         dets: list[RawDetection] = []
         for cnt in contours:
             area = cv2.contourArea(cnt)
@@ -131,9 +131,9 @@ class ReferenceCVDetector:
         mask = (
             (b >= 145) & (b <= 188) & (g >= 155) & (g <= 198) & (r >= 170) & (r <= 210)
         ).astype(np.uint8) * 255
-        mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+        closed = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
 
-        contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        contours, _ = cv2.findContours(closed, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
         dets: list[RawDetection] = []
         for cnt in contours:
             area = cv2.contourArea(cnt)

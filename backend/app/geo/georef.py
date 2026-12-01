@@ -165,7 +165,8 @@ def rotation_camera_to_body(pose: UavPose) -> np.ndarray:
         @ _rot_y(pose.gimbal_pitch_deg)
         @ _rot_x(pose.gimbal_roll_deg)
     )
-    return r_gimbal @ R_BC0
+    r_bc: np.ndarray = r_gimbal @ R_BC0
+    return r_bc
 
 
 def rotation_body_to_ned(pose: UavPose) -> np.ndarray:
@@ -177,7 +178,8 @@ def rotation_body_to_ned(pose: UavPose) -> np.ndarray:
     Returns:
         3x3 orthonormal ``float64`` rotation matrix ``R_nb``.
     """
-    return _rot_z(pose.yaw_deg) @ _rot_y(pose.pitch_deg) @ _rot_x(pose.roll_deg)
+    r_nb: np.ndarray = _rot_z(pose.yaw_deg) @ _rot_y(pose.pitch_deg) @ _rot_x(pose.roll_deg)
+    return r_nb
 
 
 def rotation_camera_to_ned(pose: UavPose) -> np.ndarray:
@@ -189,7 +191,8 @@ def rotation_camera_to_ned(pose: UavPose) -> np.ndarray:
     Returns:
         3x3 orthonormal ``float64`` rotation matrix mapping camera rays into NED.
     """
-    return rotation_body_to_ned(pose) @ rotation_camera_to_body(pose)
+    r_nc: np.ndarray = rotation_body_to_ned(pose) @ rotation_camera_to_body(pose)
+    return r_nc
 
 
 def _undistort_pixels(uv_px: np.ndarray, camera: CameraIntrinsics) -> np.ndarray:
@@ -218,7 +221,12 @@ def _undistort_pixels(uv_px: np.ndarray, camera: CameraIntrinsics) -> np.ndarray
             pts, camera.camera_matrix, camera.dist_array, None, None, _UNDISTORT_CRITERIA
         )
     else:
-        undist = cv2.undistortPoints(pts, camera.camera_matrix, camera.dist_array)
+        undist = cv2.undistortPoints(
+            pts,
+            camera.camera_matrix,
+            camera.dist_array,
+            criteria=_UNDISTORT_CRITERIA,
+        )
     return np.asarray(undist, dtype=np.float64).reshape(-1, 2)
 
 

@@ -11,8 +11,9 @@ import json
 import time
 from collections import deque
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from typing import Literal
 
 import numpy as np
 
@@ -35,7 +36,7 @@ from backend.app.perception.types import (
 )
 from backend.app.perception.video_io import iter_video_frames
 
-BASE_MISSION_TIME_UTC = datetime(2025, 12, 1, 6, 0, 0, tzinfo=timezone.utc)
+BASE_MISSION_TIME_UTC = datetime(2025, 12, 1, 6, 0, 0, tzinfo=UTC)
 
 
 @dataclass
@@ -117,7 +118,9 @@ class EdgePipeline:
         camera = load_camera(camera_path)
         poses = {p.frame_index: p for p in load_telemetry(telemetry_path)}
         cam_raw = json.loads(camera_path.read_text(encoding="utf-8"))
-        provenance = "real" if cam_raw.get("provenance") == "real" else "simulated"
+        provenance: Literal["real", "simulated"] = (
+            "real" if cam_raw.get("provenance") == "real" else "simulated"
+        )
 
         self._tracker.reset()
         timings = StageTimingsMs()
@@ -185,7 +188,7 @@ class EdgePipeline:
                     ts_utc = (BASE_MISSION_TIME_UTC + timedelta(seconds=pose.t_s)).isoformat().replace(
                         "+00:00", "Z"
                     )
-                    for td, geo_res in zip(tracked, geo_results):
+                    for td, geo_res in zip(tracked, geo_results, strict=True):
                         det_seq += 1
                         frame_georefs.append(
                             GeorefDetection(
