@@ -96,7 +96,8 @@ def render_benchmarks_markdown(summary: dict[str, Any]) -> str:
         "# Edge Pipeline Benchmarks",
         "",
         "Measured on the host machine listed below using the simulated demo clip (`data/demo/uav/mission_clip.mp4`).",
-        "The `jetson` profile in `configs/edge_profiles.yaml` is **not tested on physical Jetson hardware** (`tested_on_device: false`).",
+        "The `jetson` profile in `configs/edge_profiles.yaml` is **not tested "
+        "on physical Jetson hardware** (`tested_on_device: false`).",
         "",
         "## Host Environment",
         "",

@@ -34,7 +34,11 @@ def write_evaluation_report(report: dict[str, Any], out_md_path: Path) -> Path:
         "",
         f"**Provenance:** `{provenance_label}` (Monte Carlo sensor-noise simulation; NOT field measurements)",
         f"**Verdict:** {report['verdict']}",
-        f"**Seed:** `{report['seed']}` · **Trials per condition:** `{report['trials_per_condition']}` · **Total trials:** `{report['total_trials']}`",
+        (
+            f"**Seed:** `{report['seed']}` · "
+            f"**Trials per condition:** `{report['trials_per_condition']}` · "
+            f"**Total trials:** `{report['total_trials']}`"
+        ),
         f"**Target:** Mean horizontal positional error `<= {target_m:.1f} m`",
         "",
         "## Sensor Noise Model (1-sigma Gaussian)",
@@ -51,7 +55,10 @@ def write_evaluation_report(report: dict[str, Any], out_md_path: Path) -> Path:
         "",
         "## Results by Flight Condition",
         "",
-        "| Altitude AGL (m) | Off-nadir (deg) | Valid Trials | Mean Error (m) | Median (m) | P95 (m) | RMSE (m) | Max (m) | Target <= 10.0 m |",
+        (
+            "| Altitude AGL (m) | Off-nadir (deg) | Valid Trials | Mean Error (m) "
+            "| Median (m) | P95 (m) | RMSE (m) | Max (m) | Target <= 10.0 m |"
+        ),
         "|---:|---:|---:|---:|---:|---:|---:|---:|---|",
     ]
 
@@ -74,9 +81,12 @@ def write_evaluation_report(report: dict[str, Any], out_md_path: Path) -> Path:
             "",
             "## Methodology & Honest Notes",
             "",
-            "- All horizontal errors are measured in metres on a WGS84 Azimuthal Equidistant local tangent plane (`backend/app/geo/crs.py`).",
-            "- Flat-ground intersection is assumed; terrain slope, lever-arm offset, and shutter-telemetry latency are excluded from this simulation.",
-            "- To evaluate real flight data with surveyed Ground-Control Points, run `backend/app/eval/georef_gcp.py::evaluate_gcp_csv()`.",
+        "- All horizontal errors are measured in metres on a WGS84 Azimuthal "
+        "Equidistant local tangent plane (never in degrees).",
+        "- Flat-ground intersection is assumed; terrain slope, lever-arm offsets, "
+        "and rolling-shutter sync errors are not modelled here.",
+        "- To evaluate real flight data with surveyed Ground-Control Points, "
+        "run `backend/app/eval/georef_gcp.py` on a GCP CSV file.",
             "- Generated reproducibly via `python3 -m backend.app.eval.report`.",
             "",
         ]

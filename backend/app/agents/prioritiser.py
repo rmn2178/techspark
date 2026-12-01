@@ -74,7 +74,10 @@ class PrioritiserAgent(BaseAgent):
                 "top_priority_zone": top_zone,
                 "top_score": zones[0]["score"] if zones else 0.0,
             },
-            "notes": "Scores combine exposed people (assumption-based), exposure severity, facilities, access cut-off, and confidence.",
+            "notes": (
+                "Scores combine exposed people (assumption-based), exposure severity, "
+                "critical facilities, cut-off status, and detection confidence."
+            ),
         }
 
     def _score_zones(
@@ -87,7 +90,7 @@ class PrioritiserAgent(BaseAgent):
         assumptions: dict[str, Any],
     ) -> list[dict[str, Any]]:
         try:
-            from backend.app.planning.scoring import (  # type: ignore[import-not-found]
+            from backend.app.planning.scoring import (
                 build_priority_zones,
             )
 

@@ -177,7 +177,7 @@ class ResponsePlannerAgent(BaseAgent):
         blocked_road_ids: list[str],
     ) -> list[dict[str, Any]]:
         try:
-            from backend.app.planning.assignment import (  # type: ignore[import-not-found]
+            from backend.app.planning.assignment import (
                 assign_resources,
             )
 

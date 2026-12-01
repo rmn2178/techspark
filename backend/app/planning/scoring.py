@@ -19,7 +19,8 @@ Responsibilities:
       verify rank stability of the top-2 zones.
 
 Inputs/Outputs:
-    - ``score_priority_zones(building_exposures, detections, facilities_geojson, spatial_result, assumptions, cfg=None)`` -> ``list[dict[str, Any]]``
+    - ``score_priority_zones(...)`` -> sorted list of priority zone dicts
+      with per-factor contributions and sensitivity notes.
 
 Units & Conventions:
     - Grid clustering cell size in metres (``_m``) on ``LocalTangentPlane``.

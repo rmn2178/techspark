@@ -79,8 +79,13 @@ def render_sitrep_html(state: MissionState) -> str:
   <main>
     <header>
       <h1>Floodline Situation Report (SITREP)</h1>
-      <p><strong>Mission:</strong> {esc(data['mission_name'])} | <strong>Run ID:</strong> {esc(data['run_id'])} | <strong>Provenance:</strong> {esc(data['provenance'].upper())} | <strong>Detector:</strong> {esc(data['detector_backend'])}</p>
-      <p><strong>SAR Window:</strong> {esc(data['before_timestamp_utc'])} to {esc(data['after_timestamp_utc'])} | <strong>Verifier:</strong> {'PASSED' if data['verifier_passed'] else 'FAILED'}</p>
+      <p><strong>Mission:</strong> {esc(data['mission_name'])} |
+         <strong>Run ID:</strong> {esc(data['run_id'])} |
+         <strong>Provenance:</strong> {esc(data['provenance'].upper())} |
+         <strong>Backend:</strong> {esc(data['detector_backend'])}</p>
+      <p><strong>SAR Window:</strong> {esc(data['before_timestamp_utc'])} to
+         {esc(data['after_timestamp_utc'])} |
+         <strong>Rationale Source:</strong> {esc(data['rationale_source'])}</p>
     </header>
     <section aria-labelledby="sec-overview">
       <h2 id="sec-overview">Operational Summary</h2>

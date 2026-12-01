@@ -33,7 +33,7 @@
 
 ## Methodology & Honest Notes
 
-- All horizontal errors are measured in metres on a WGS84 Azimuthal Equidistant local tangent plane (`backend/app/geo/crs.py`).
-- Flat-ground intersection is assumed; terrain slope, lever-arm offset, and shutter-telemetry latency are excluded from this simulation.
-- To evaluate real flight data with surveyed Ground-Control Points, run `backend/app/eval/georef_gcp.py::evaluate_gcp_csv()`.
+- All horizontal errors are measured in metres on a WGS84 Azimuthal Equidistant local tangent plane (never in degrees).
+- Flat-ground intersection is assumed; terrain slope, lever-arm offsets, and rolling-shutter sync errors are not modelled here.
+- To evaluate real flight data with surveyed Ground-Control Points, run `backend/app/eval/georef_gcp.py` on a GCP CSV file.
 - Generated reproducibly via `python3 -m backend.app.eval.report`.

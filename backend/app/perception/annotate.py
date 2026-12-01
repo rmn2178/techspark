@@ -8,7 +8,7 @@ Conventions: Okabe-Ito colour-blind-safe palette with dark ink outlines for cont
 
 from __future__ import annotations
 
-import subprocess
+import subprocess  # nosec B404
 from collections.abc import Sequence
 from pathlib import Path
 
@@ -128,7 +128,8 @@ def encode_annotated_video(
         stdout=subprocess.DEVNULL,
         stderr=subprocess.PIPE,
     )
-    assert proc.stdin is not None
+    if proc.stdin is None:
+        raise RuntimeError('ffmpeg stdin pipe unavailable')
     for frame in frames_bgr:
         proc.stdin.write(np.ascontiguousarray(frame).tobytes())
     proc.stdin.close()
