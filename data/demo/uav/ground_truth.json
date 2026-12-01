@@ -1,0 +1,569 @@
+{
+  "provenance": "simulated",
+  "warning": "Evaluation ground truth only. Pipeline under test must not read this file.",
+  "objects": [
+    {
+      "id": "GT-P01",
+      "class": "person",
+      "lon_deg": 80.2454149,
+      "lat_deg": 13.0048644
+    },
+    {
+      "id": "GT-P02",
+      "class": "person",
+      "lon_deg": 80.2455717,
+      "lat_deg": 13.0056147
+    },
+    {
+      "id": "GT-P03",
+      "class": "person",
+      "lon_deg": 80.2465491,
+      "lat_deg": 13.0054068
+    },
+    {
+      "id": "GT-V01",
+      "class": "vehicle",
+      "lon_deg": 80.2451383,
+      "lat_deg": 13.0057683
+    },
+    {
+      "id": "GT-V02",
+      "class": "vehicle",
+      "lon_deg": 80.2460143,
+      "lat_deg": 13.0059039
+    },
+    {
+      "id": "GT-V03",
+      "class": "vehicle",
+      "lon_deg": 80.2463831,
+      "lat_deg": 13.0045932
+    },
+    {
+      "id": "GT-B01",
+      "class": "building",
+      "lon_deg": 80.2456916,
+      "lat_deg": 13.0056327
+    },
+    {
+      "id": "GT-B02",
+      "class": "building",
+      "lon_deg": 80.2466136,
+      "lat_deg": 13.0053616
+    }
+  ],
+  "frames": [
+    {
+      "frame_index": 0,
+      "t_s": 0.0,
+      "objects": []
+    },
+    {
+      "frame_index": 1,
+      "t_s": 0.2,
+      "objects": []
+    },
+    {
+      "frame_index": 2,
+      "t_s": 0.4,
+      "objects": []
+    },
+    {
+      "frame_index": 3,
+      "t_s": 0.6,
+      "objects": []
+    },
+    {
+      "frame_index": 4,
+      "t_s": 0.8,
+      "objects": []
+    },
+    {
+      "frame_index": 5,
+      "t_s": 1.0,
+      "objects": []
+    },
+    {
+      "frame_index": 6,
+      "t_s": 1.2,
+      "objects": []
+    },
+    {
+      "frame_index": 7,
+      "t_s": 1.4,
+      "objects": []
+    },
+    {
+      "frame_index": 8,
+      "t_s": 1.6,
+      "objects": []
+    },
+    {
+      "frame_index": 9,
+      "t_s": 1.8,
+      "objects": []
+    },
+    {
+      "frame_index": 10,
+      "t_s": 2.0,
+      "objects": []
+    },
+    {
+      "frame_index": 11,
+      "t_s": 2.2,
+      "objects": []
+    },
+    {
+      "frame_index": 12,
+      "t_s": 2.4,
+      "objects": []
+    },
+    {
+      "frame_index": 13,
+      "t_s": 2.6,
+      "objects": []
+    },
+    {
+      "frame_index": 14,
+      "t_s": 2.8,
+      "objects": []
+    },
+    {
+      "frame_index": 15,
+      "t_s": 3.0,
+      "objects": []
+    },
+    {
+      "frame_index": 16,
+      "t_s": 3.2,
+      "objects": []
+    },
+    {
+      "frame_index": 17,
+      "t_s": 3.4,
+      "objects": [
+        {
+          "id": "GT-P02",
+          "class": "person",
+          "u_px": 49.23,
+          "v_px": 14.36,
+          "bbox_px": [
+            42,
+            8,
+            56,
+            21
+          ],
+          "lat_deg": 13.0056147,
+          "lon_deg": 80.2455717
+        }
+      ]
+    },
+    {
+      "frame_index": 18,
+      "t_s": 3.6,
+      "objects": [
+        {
+          "id": "GT-P02",
+          "class": "person",
+          "u_px": 10.61,
+          "v_px": 24.02,
+          "bbox_px": [
+            4,
+            17,
+            17,
+            31
+          ],
+          "lat_deg": 13.0056147,
+          "lon_deg": 80.2455717
+        },
+        {
+          "id": "GT-B01",
+          "class": "building",
+          "u_px": 91.49,
+          "v_px": 11.57,
+          "bbox_px": [
+            35,
+            0,
+            147,
+            68
+          ],
+          "lat_deg": 13.0056327,
+          "lon_deg": 80.2456916
+        }
+      ]
+    },
+    {
+      "frame_index": 19,
+      "t_s": 3.8,
+      "objects": [
+        {
+          "id": "GT-P03",
+          "class": "person",
+          "u_px": 631.54,
+          "v_px": 176.78,
+          "bbox_px": [
+            625,
+            170,
+            638,
+            184
+          ],
+          "lat_deg": 13.0054068,
+          "lon_deg": 80.2465491
+        },
+        {
+          "id": "GT-B01",
+          "class": "building",
+          "u_px": 52.87,
+          "v_px": 21.23,
+          "bbox_px": [
+            0,
+            0,
+            109,
+            77
+          ],
+          "lat_deg": 13.0056327,
+          "lon_deg": 80.2456916
+        }
+      ]
+    },
+    {
+      "frame_index": 20,
+      "t_s": 4.0,
+      "objects": [
+        {
+          "id": "GT-P03",
+          "class": "person",
+          "u_px": 592.92,
+          "v_px": 186.44,
+          "bbox_px": [
+            586,
+            180,
+            600,
+            193
+          ],
+          "lat_deg": 13.0054068,
+          "lon_deg": 80.2465491
+        },
+        {
+          "id": "GT-B01",
+          "class": "building",
+          "u_px": 14.25,
+          "v_px": 30.88,
+          "bbox_px": [
+            0,
+            0,
+            70,
+            87
+          ],
+          "lat_deg": 13.0056327,
+          "lon_deg": 80.2456916
+        }
+      ]
+    },
+    {
+      "frame_index": 21,
+      "t_s": 4.2,
+      "objects": [
+        {
+          "id": "GT-P03",
+          "class": "person",
+          "u_px": 554.3,
+          "v_px": 196.09,
+          "bbox_px": [
+            547,
+            189,
+            561,
+            203
+          ],
+          "lat_deg": 13.0054068,
+          "lon_deg": 80.2465491
+        },
+        {
+          "id": "GT-B02",
+          "class": "building",
+          "u_px": 597.85,
+          "v_px": 227.2,
+          "bbox_px": [
+            542,
+            171,
+            639,
+            283
+          ],
+          "lat_deg": 13.0053616,
+          "lon_deg": 80.2466136
+        }
+      ]
+    },
+    {
+      "frame_index": 22,
+      "t_s": 4.4,
+      "objects": [
+        {
+          "id": "GT-P03",
+          "class": "person",
+          "u_px": 515.68,
+          "v_px": 205.75,
+          "bbox_px": [
+            509,
+            199,
+            523,
+            213
+          ],
+          "lat_deg": 13.0054068,
+          "lon_deg": 80.2465491
+        },
+        {
+          "id": "GT-B02",
+          "class": "building",
+          "u_px": 559.23,
+          "v_px": 236.86,
+          "bbox_px": [
+            503,
+            181,
+            615,
+            293
+          ],
+          "lat_deg": 13.0053616,
+          "lon_deg": 80.2466136
+        }
+      ]
+    },
+    {
+      "frame_index": 23,
+      "t_s": 4.6,
+      "objects": [
+        {
+          "id": "GT-P03",
+          "class": "person",
+          "u_px": 477.06,
+          "v_px": 215.4,
+          "bbox_px": [
+            470,
+            209,
+            484,
+            222
+          ],
+          "lat_deg": 13.0054068,
+          "lon_deg": 80.2465491
+        },
+        {
+          "id": "GT-B02",
+          "class": "building",
+          "u_px": 520.61,
+          "v_px": 246.51,
+          "bbox_px": [
+            465,
+            191,
+            577,
+            303
+          ],
+          "lat_deg": 13.0053616,
+          "lon_deg": 80.2466136
+        }
+      ]
+    },
+    {
+      "frame_index": 24,
+      "t_s": 4.8,
+      "objects": [
+        {
+          "id": "GT-P03",
+          "class": "person",
+          "u_px": 438.44,
+          "v_px": 225.06,
+          "bbox_px": [
+            432,
+            218,
+            445,
+            232
+          ],
+          "lat_deg": 13.0054068,
+          "lon_deg": 80.2465491
+        },
+        {
+          "id": "GT-B02",
+          "class": "building",
+          "u_px": 481.99,
+          "v_px": 256.17,
+          "bbox_px": [
+            426,
+            200,
+            538,
+            312
+          ],
+          "lat_deg": 13.0053616,
+          "lon_deg": 80.2466136
+        }
+      ]
+    },
+    {
+      "frame_index": 25,
+      "t_s": 5.0,
+      "objects": [
+        {
+          "id": "GT-P03",
+          "class": "person",
+          "u_px": 399.82,
+          "v_px": 234.71,
+          "bbox_px": [
+            393,
+            228,
+            407,
+            242
+          ],
+          "lat_deg": 13.0054068,
+          "lon_deg": 80.2465491
+        },
+        {
+          "id": "GT-B02",
+          "class": "building",
+          "u_px": 443.37,
+          "v_px": 265.82,
+          "bbox_px": [
+            387,
+            210,
+            499,
+            322
+          ],
+          "lat_deg": 13.0053616,
+          "lon_deg": 80.2466136
+        }
+      ]
+    },
+    {
+      "frame_index": 26,
+      "t_s": 5.2,
+      "objects": [
+        {
+          "id": "GT-P03",
+          "class": "person",
+          "u_px": 361.2,
+          "v_px": 244.37,
+          "bbox_px": [
+            354,
+            238,
+            368,
+            251
+          ],
+          "lat_deg": 13.0054068,
+          "lon_deg": 80.2465491
+        },
+        {
+          "id": "GT-B02",
+          "class": "building",
+          "u_px": 404.75,
+          "v_px": 275.48,
+          "bbox_px": [
+            349,
+            219,
+            461,
+            331
+          ],
+          "lat_deg": 13.0053616,
+          "lon_deg": 80.2466136
+        }
+      ]
+    },
+    {
+      "frame_index": 27,
+      "t_s": 5.4,
+      "objects": [
+        {
+          "id": "GT-P03",
+          "class": "person",
+          "u_px": 322.57,
+          "v_px": 254.02,
+          "bbox_px": [
+            316,
+            247,
+            329,
+            261
+          ],
+          "lat_deg": 13.0054068,
+          "lon_deg": 80.2465491
+        },
+        {
+          "id": "GT-B02",
+          "class": "building",
+          "u_px": 366.13,
+          "v_px": 285.13,
+          "bbox_px": [
+            310,
+            229,
+            422,
+            341
+          ],
+          "lat_deg": 13.0053616,
+          "lon_deg": 80.2466136
+        }
+      ]
+    },
+    {
+      "frame_index": 28,
+      "t_s": 5.6,
+      "objects": [
+        {
+          "id": "GT-P03",
+          "class": "person",
+          "u_px": 283.95,
+          "v_px": 263.68,
+          "bbox_px": [
+            277,
+            257,
+            291,
+            271
+          ],
+          "lat_deg": 13.0054068,
+          "lon_deg": 80.2465491
+        },
+        {
+          "id": "GT-B02",
+          "class": "building",
+          "u_px": 327.51,
+          "v_px": 294.79,
+          "bbox_px": [
+            272,
+            239,
+            384,
+            351
+          ],
+          "lat_deg": 13.0053616,
+          "lon_deg": 80.2466136
+        }
+      ]
+    },
+    {
+      "frame_index": 29,
+      "t_s": 5.8,
+      "objects": [
+        {
+          "id": "GT-P03",
+          "class": "person",
+          "u_px": 245.33,
+          "v_px": 273.33,
+          "bbox_px": [
+            238,
+            266,
+            252,
+            280
+          ],
+          "lat_deg": 13.0054068,
+          "lon_deg": 80.2465491
+        },
+        {
+          "id": "GT-B02",
+          "class": "building",
+          "u_px": 288.89,
+          "v_px": 304.44,
+          "bbox_px": [
+            233,
+            248,
+            345,
+            359
+          ],
+          "lat_deg": 13.0053616,
+          "lon_deg": 80.2466136
+        }
+      ]
+    }
+  ]
+}

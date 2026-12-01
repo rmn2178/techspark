@@ -1,0 +1,101 @@
+{
+  "provenance": "simulated",
+  "note": "Sample response inventory for demonstration; capacities and speeds are planning assumptions.",
+  "units": [
+    {
+      "id": "UNIT-BOAT-01",
+      "name": "Swiftwater Boat Team Alpha",
+      "unit_type": "rescue_boat",
+      "mobility": "boat",
+      "capacity_people": 18,
+      "speed_kmh": 18.0,
+      "depot_id": "F08",
+      "depot_node": "N13",
+      "depot_lonlat": [
+        80.2438935,
+        13.0022883
+      ],
+      "equipment": [
+        "inflatable_hull",
+        "life_jackets",
+        "trauma_kit"
+      ]
+    },
+    {
+      "id": "UNIT-BOAT-02",
+      "name": "Swiftwater Boat Team Bravo",
+      "unit_type": "rescue_boat",
+      "mobility": "boat",
+      "capacity_people": 14,
+      "speed_kmh": 16.0,
+      "depot_id": "F08",
+      "depot_node": "N13",
+      "depot_lonlat": [
+        80.2438935,
+        13.0022883
+      ],
+      "equipment": [
+        "inflatable_hull",
+        "water_purifier",
+        "radio_relay"
+      ]
+    },
+    {
+      "id": "UNIT-TRUCK-01",
+      "name": "High-Clearance Rescue Truck 1",
+      "unit_type": "rescue_truck",
+      "mobility": "road",
+      "capacity_people": 24,
+      "speed_kmh": 35.0,
+      "depot_id": "F07",
+      "depot_node": "N8",
+      "depot_lonlat": [
+        80.2418649,
+        13.0040961
+      ],
+      "equipment": [
+        "dewatering_pump",
+        "generator",
+        "food_packs"
+      ]
+    },
+    {
+      "id": "UNIT-AMB-01",
+      "name": "Field Ambulance Unit 1",
+      "unit_type": "ambulance",
+      "mobility": "road",
+      "capacity_people": 8,
+      "speed_kmh": 42.0,
+      "depot_id": "F01",
+      "depot_node": "N0",
+      "depot_lonlat": [
+        80.2420493,
+        13.007531
+      ],
+      "equipment": [
+        "als_medkit",
+        "stretchers",
+        "oxygen"
+      ]
+    },
+    {
+      "id": "UNIT-AIR-01",
+      "name": "Utility Helicopter Medevac 1",
+      "unit_type": "helicopter",
+      "mobility": "air",
+      "capacity_people": 10,
+      "speed_kmh": 140.0,
+      "depot_id": "F07",
+      "depot_node": "N8",
+      "depot_lonlat": [
+        80.2418649,
+        13.0040961
+      ],
+      "equipment": [
+        "hoist",
+        "medevac_rig",
+        "satcom"
+      ]
+    }
+  ]
+}

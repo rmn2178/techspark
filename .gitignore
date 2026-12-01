@@ -1,0 +1,53 @@
+# Python bytecode and virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+
+# Node / frontend builds
+node_modules/
+dist/
+frontend/dist/
+frontend/.vite/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+
+# Model weights and large binaries (fetched via scripts/fetch_model.py)
+*.onnx
+*.pt
+*.pth
+*.bin
+*.engine
+*.trt
+
+# Test, coverage, and static-analysis caches
+coverage.xml
+htmlcov/
+.coverage
+.coverage.*
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+
+# Runtime caches and temporary build outputs
+.cache/
+tmp/
+artifacts/
+*.log
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

@@ -1,0 +1,46 @@
+{
+  "type": "FeatureCollection",
+  "name": "floodline_demo_aoi",
+  "properties": {
+    "provenance": "simulated",
+    "scenario": "Adyar Sector Flood (Simulated)"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "aoi-01",
+        "name": "Adyar South Survey Sector (Simulated)",
+        "area_km2": 0.64,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.2413117,
+              13.0013843
+            ],
+            [
+              80.2486883,
+              13.0013843
+            ],
+            [
+              80.2486883,
+              13.0086157
+            ],
+            [
+              80.2413117,
+              13.0086157
+            ],
+            [
+              80.2413117,
+              13.0013843
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "provenance": "simulated",
+  "model": "Simulated 1-inch CMOS UAV Camera",
+  "width_px": 640,
+  "height_px": 360,
+  "fx": 560.0,
+  "fy": 560.0,
+  "cx": 320.0,
+  "cy": 180.0,
+  "dist_coeffs": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "camera_to_body_convention": "Camera frame: x right, y down, z forward (optical axis). At gimbal_pitch=-90 deg (nadir), camera z aligns with body +Z (down), camera y aligns with body -X (aft), camera x aligns with body +Y (right).",
+  "notes": "Lever arm and shutter-telemetry time offset are ignored in this simulated mission."
+}

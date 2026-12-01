@@ -1,0 +1,18 @@
+# Georeferencing Monte Carlo accuracy evaluation configuration (D8).
+seed: 20251201
+trials_per_condition: 1000
+target_mean_error_m: 10.0
+
+grid:
+  altitudes_agl_m: [60.0, 100.0, 120.0]
+  off_nadir_deg: [0.0, 20.0, 40.0]
+
+# Realistic tactical-grade UAV sensor noise model (1-sigma Gaussian)
+noise_model:
+  gnss_horizontal_sigma_m: 1.5
+  gnss_vertical_sigma_m: 2.0
+  agl_altitude_sigma_m: 1.2
+  yaw_sigma_deg: 2.0
+  pitch_sigma_deg: 1.0
+  roll_sigma_deg: 1.0
+  pixel_sigma_px: 2.0

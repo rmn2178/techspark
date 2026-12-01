@@ -1,0 +1,141 @@
+/* Floodline Design System Tokens — Survey Sheet / Field-Operations Console
+ * Light default ("survey paper") and Dark ("night ops") palettes.
+ * Verified by scripts/check_contrast.py against WCAG 2.1 AA:
+ *   - Text pairs >= 4.5:1
+ *   - UI components and graphics >= 3.0:1
+ * Zero external font requests (CSP default-src 'self').
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Surface & ink tokens — Light ("survey paper") */
+  --bg-paper: #F3F0E8;
+  --bg-surface: #FBF9F4;
+  --bg-inset: #E8E3D6;
+  --ink: #16191C;
+  --ink-2: #4A5057;
+  --hairline: #CFC8B8;
+  --hairline-strong: #6E6A60;
+
+  /* Operational accents */
+  --signal: #C2410C;
+  --ink-on-signal: #FFFFFF;
+  --water: #1D4E89;
+  --water-fill: #2B6CB0;
+  --ink-on-water: #FFFFFF;
+  --ok: #166534;
+  --warn: #92400E;
+  --focus-ring: #1D4E89;
+
+  /* Colour-blind-safe severity ramp (paired with shapes, hatch, and text labels) */
+  --sev-none: #525960;
+  --sev-minor: #9A4A06;
+  --sev-major: #C2410C;
+  --sev-inundated: #1D4E89;
+
+  /* Road & route symbology */
+  --road-open: #4A5057;
+  --road-blocked: #B91C1C;
+  --route-active: #C2410C;
+  --facility: #166534;
+
+  /* Typography — local / system fallback stacks (no external network requests) */
+  --font-condensed: 'IBM Plex Sans Condensed', 'Arial Narrow', 'Roboto Condensed', 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+
+  /* 4px spacing grid */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+
+  /* Geometry — flat survey sheet, 2px max radius, zero shadows */
+  --radius-sm: 2px;
+  --border-1: 1px solid var(--hairline);
+  --border-strong: 1px solid var(--hairline-strong);
+  --focus-width: 3px;
+  --target-min: 44px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-paper: #12161A;
+    --bg-surface: #1A2025;
+    --bg-inset: #222A31;
+    --ink: #E8E6DF;
+    --ink-2: #B0B7BF;
+    --hairline: #343C44;
+    --hairline-strong: #8A949E;
+
+    --signal: #FF8A4C;
+    --ink-on-signal: #12161A;
+    --water: #60A5FA;
+    --water-fill: #3B82F6;
+    --ink-on-water: #12161A;
+    --ok: #4ADE80;
+    --warn: #FBBF24;
+    --focus-ring: #60A5FA;
+
+    --sev-none: #9CA3AF;
+    --sev-minor: #FBBF24;
+    --sev-major: #FF8A4C;
+    --sev-inundated: #60A5FA;
+
+    --road-open: #9CA3AF;
+    --road-blocked: #F87171;
+    --route-active: #FF8A4C;
+    --facility: #4ADE80;
+  }
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-paper: #12161A;
+  --bg-surface: #1A2025;
+  --bg-inset: #222A31;
+  --ink: #E8E6DF;
+  --ink-2: #B0B7BF;
+  --hairline: #343C44;
+  --hairline-strong: #8A949E;
+
+  --signal: #FF8A4C;
+  --ink-on-signal: #12161A;
+  --water: #60A5FA;
+  --water-fill: #3B82F6;
+  --ink-on-water: #12161A;
+  --ok: #4ADE80;
+  --warn: #FBBF24;
+  --focus-ring: #60A5FA;
+
+  --sev-none: #9CA3AF;
+  --sev-minor: #FBBF24;
+  --sev-major: #FF8A4C;
+  --sev-inundated: #60A5FA;
+
+  --road-open: #9CA3AF;
+  --road-blocked: #F87171;
+  --route-active: #FF8A4C;
+  --facility: #4ADE80;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --hairline: #4A5057;
+    --hairline-strong: #16191C;
+    --ink-2: #16191C;
+  }
+  [data-theme="dark"] {
+    --hairline: #B0B7BF;
+    --hairline-strong: #E8E6DF;
+    --ink-2: #E8E6DF;
+  }
+}

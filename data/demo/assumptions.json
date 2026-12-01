@@ -1,0 +1,18 @@
+{
+  "provenance": "simulated",
+  "editable": true,
+  "note": "Explicit planning assumptions for estimated occupancy. Not census facts.",
+  "occupancy_per_floor": {
+    "residential": 6.0,
+    "commercial": 10.0,
+    "school": 25.0,
+    "clinic": 18.0,
+    "shelter": 35.0
+  },
+  "exposure_occupancy_multiplier": {
+    "none": 0.0,
+    "minor": 0.35,
+    "major": 0.75,
+    "inundated": 1.0
+  }
+}

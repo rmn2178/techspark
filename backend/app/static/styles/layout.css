@@ -1,0 +1,213 @@
+/* Floodline Layout Grid — Survey Sheet Shell & 320px Reflow */
+
+.app-shell {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+}
+
+/* Top Mission Strip */
+.mission-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-4);
+  padding: var(--sp-2) var(--sp-4);
+  background: var(--bg-surface);
+  border-bottom: 2px solid var(--hairline-strong);
+}
+
+.mission-brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-2) var(--sp-3);
+}
+
+.brand-mark {
+  font-family: var(--font-condensed);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-right: var(--border-strong);
+  padding-right: var(--sp-3);
+}
+
+.mission-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+  font-size: 0.8125rem;
+}
+
+.mission-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+/* Workspace Body: Left Rail + Main Content */
+.workspace-body {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  min-height: calc(100vh - 56px);
+}
+
+/* Left Rail */
+.left-rail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  padding: var(--sp-3);
+  background: var(--bg-surface);
+  border-right: var(--border-strong);
+}
+
+.rail-section {
+  padding-bottom: var(--sp-3);
+  border-bottom: var(--border-1);
+}
+
+.rail-section:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.rail-heading {
+  margin-bottom: var(--sp-2);
+  font-family: var(--font-condensed);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-2);
+}
+
+/* Main Content Area */
+.main-content {
+  padding: var(--sp-4);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.view-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-4);
+  padding-bottom: var(--sp-2);
+  border-bottom: 2px solid var(--hairline-strong);
+}
+
+/* Console Two-Column Split (Map + Zones) */
+.console-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+  gap: var(--sp-4);
+  align-items: start;
+}
+
+/* Video View Split */
+.video-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr);
+  gap: var(--sp-4);
+  align-items: start;
+}
+
+/* Summary Strip (4 KPI ledger cells) */
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: var(--border-strong);
+  background: var(--bg-surface);
+}
+
+.kpi-cell {
+  padding: var(--sp-2) var(--sp-3);
+  border-right: var(--border-1);
+}
+
+.kpi-cell:last-child {
+  border-right: none;
+}
+
+/* Plan & Accuracy layouts */
+.split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 1fr);
+  gap: var(--sp-4);
+  align-items: start;
+}
+
+/* Desktop < 1100px: Stack rail and columns cleanly */
+@media (max-width: 1099px) {
+  .workspace-body {
+    grid-template-columns: 1fr;
+  }
+
+  .left-rail {
+    border-right: none;
+    border-bottom: var(--border-strong);
+  }
+
+  .nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-1);
+  }
+
+  .console-grid,
+  .video-grid,
+  .split-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kpi-cell:nth-child(2) {
+    border-right: none;
+  }
+
+  .kpi-cell:nth-child(1),
+  .kpi-cell:nth-child(2) {
+    border-bottom: var(--border-1);
+  }
+}
+
+/* 320px Mobile Reflow — zero horizontal overflow */
+@media (max-width: 520px) {
+  .mission-strip,
+  .main-content,
+  .left-rail {
+    padding: var(--sp-2);
+  }
+
+  .brand-mark {
+    border-right: none;
+    padding-right: 0;
+  }
+
+  .kpi-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .kpi-cell {
+    border-right: none;
+    border-bottom: var(--border-1);
+  }
+
+  .kpi-cell:last-child {
+    border-bottom: none;
+  }
+}

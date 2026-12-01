@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://floodline.local/schemas/plan.schema.json",
+  "title": "Floodline Emergency Response Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "provenance",
+    "rationale_source",
+    "verifier_passed",
+    "checks",
+    "assignments"
+  ],
+  "properties": {
+    "run_id": { "type": "string", "minLength": 1 },
+    "provenance": { "enum": ["real", "simulated"] },
+    "rationale_source": { "enum": ["gemini", "template"] },
+    "verifier_passed": { "type": "boolean" },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "passed", "detail"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "passed": { "type": "boolean" },
+          "detail": { "type": "string" }
+        }
+      }
+    },
+    "assignments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "unit_id",
+          "unit_name",
+          "mobility",
+          "capacity_people",
+          "assigned_people",
+          "zone_id",
+          "route_distance_m",
+          "eta_min",
+          "rationale",
+          "rationale_source",
+          "constraint_checks"
+        ],
+        "properties": {
+          "unit_id": { "type": "string", "minLength": 1 },
+          "unit_name": { "type": "string", "minLength": 1 },
+          "unit_type": { "type": "string" },
+          "mobility": { "enum": ["road", "boat", "air"] },
+          "capacity_people": { "type": "integer", "minimum": 1 },
+          "assigned_people": { "type": "integer", "minimum": 0 },
+          "speed_kmh": { "type": "number", "exclusiveMinimum": 0.0 },
+          "depot_id": { "type": "string" },
+          "zone_id": { "type": "string", "minLength": 1 },
+          "zone_name": { "type": "string" },
+          "zone_score": { "type": "number", "minimum": 0.0 },
+          "zone_exposed_people": { "type": "integer", "minimum": 0 },
+          "route_distance_m": { "type": "number", "minimum": 0.0 },
+          "eta_min": { "type": "number", "minimum": 0.0 },
+          "route_road_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "route_geojson": { "type": "object" },
+          "rationale": { "type": "string", "minLength": 1 },
+          "rationale_source": { "enum": ["gemini", "template"] },
+          "constraint_checks": { "type": "object" }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}

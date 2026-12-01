@@ -1,0 +1,66 @@
+/* Floodline Print Stylesheet — One-Page SITREP Output */
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  :root,
+  [data-theme="dark"] {
+    --bg-paper: #FFFFFF;
+    --bg-surface: #FFFFFF;
+    --bg-inset: #F4F4F4;
+    --ink: #000000;
+    --ink-2: #333333;
+    --hairline: #999999;
+    --hairline-strong: #000000;
+    --signal: #000000;
+    --water: #000000;
+  }
+
+  body {
+    background: #FFFFFF;
+    color: #000000;
+    font-size: 9.5pt;
+    line-height: 1.35;
+  }
+
+  .skip-link,
+  .mission-strip,
+  .left-rail,
+  .no-print,
+  dialog {
+    display: none !important;
+  }
+
+  .workspace-body {
+    display: block;
+  }
+
+  .main-content {
+    padding: 0;
+  }
+
+  .sitrep-sheet {
+    border: none;
+    padding: 0;
+    max-width: none;
+  }
+
+  .panel {
+    break-inside: avoid;
+    border: 1px solid #000000;
+  }
+
+  .data-table th,
+  .data-table td {
+    padding: 3pt 5pt;
+    font-size: 8.5pt;
+  }
+
+  a {
+    color: #000000;
+    text-decoration: none;
+  }
+}

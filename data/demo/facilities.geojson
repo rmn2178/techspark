@@ -1,0 +1,141 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F01",
+        "name": "Adyar General Hospital (Sim)",
+        "facility_type": "hospital",
+        "nearest_node": "N0",
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2420493,
+          13.007531
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F02",
+        "name": "Kottur Relief Shelter (Sim)",
+        "facility_type": "shelter",
+        "nearest_node": "N12",
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2421415,
+          13.002469
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F03",
+        "name": "West Fire & Rescue Station (Sim)",
+        "facility_type": "fire",
+        "nearest_node": "N4",
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2419571,
+          13.0057231
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F04",
+        "name": "Central Police Outpost (Sim)",
+        "facility_type": "police",
+        "nearest_node": "N1",
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2438013,
+          13.0076214
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F05",
+        "name": "Basin Community Clinic (Sim)",
+        "facility_type": "clinic",
+        "nearest_node": "N6",
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2456916,
+          13.0056327
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F06",
+        "name": "East Basin Primary School Shelter (Sim)",
+        "facility_type": "shelter",
+        "nearest_node": "N6",
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2466136,
+          13.0053616
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F07",
+        "name": "Staging Depot West (Sim)",
+        "facility_type": "depot",
+        "nearest_node": "N8",
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2418649,
+          13.0040961
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "F08",
+        "name": "Marine Boat Launch South (Sim)",
+        "facility_type": "depot",
+        "nearest_node": "N13",
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2438935,
+          13.0022883
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# Priority zone scoring weights and clustering parameters.
+# All weights sum to 1.0 and are surfaced in the UI as per-zone contribution bars.
+clustering:
+  method: grid
+  cell_size_m: 180.0
+  min_exposed_items: 1
+
+weights:
+  exposed_people: 0.30
+  exposure_severity: 0.25
+  critical_facilities: 0.20
+  accessibility_cutoff: 0.15
+  detection_confidence: 0.10
+
+normalisation:
+  max_exposed_people_ref: 120.0
+  max_critical_facilities_ref: 2.0
+
+sensitivity:
+  perturbation_delta: 0.10

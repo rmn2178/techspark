@@ -1,0 +1,725 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "R01",
+        "u": "N0",
+        "v": "N1",
+        "road_class": "primary",
+        "name": "Sardar Patel Rd (Sim)",
+        "speed_kmh": 50.0,
+        "length_m": 220.0,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.2418649,
+            13.0077117
+          ],
+          [
+            80.2428792,
+            13.0077117
+          ],
+          [
+            80.2438935,
+            13.0077117
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "R02",
+        "u": "N1",
+        "v": "N2",
+        "road_class": "primary",
+        "name": "River North Causeway (Sim)",
+        "speed_kmh": 40.0,
+        "length_m": 240.0,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.2438935,
+            13.0077117
+          ],
+          [
+            80.245,
+            13.0077117
+          ],
+          [
+            80.2461065,
+            13.0077117
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "R03",
+        "u": "N2",
+        "v": "N3",
+        "road_class": "primary",
+        "name": "Adyar East Arterial (Sim)",
+        "speed_kmh": 50.0,
+        "length_m": 220.0,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.2461065,
+            13.0077117
+          ],
+          [
+            80.2471208,
+            13.0077117
+          ],
+          [
+            80.2481351,
+            13.0077117
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "R04",
+        "u": "N4",
+        "v": "N5",
+        "road_class": "secondary",
+        "name": "Kottur Main Rd (Sim)",
+        "speed_kmh": 35.0,
+        "length_m": 220.0,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.2418649,
+            13.0059039
+          ],
+          [
+            80.2428792,
+            13.0059039
+          ],
+          [
+            80.2438935,
+            13.0059039
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "R05",
+        "u": "N5",
+        "v": "N6",
+        "road_class": "secondary",
+        "name": "Low-Level Bridge Rd (Sim)",
+        "speed_kmh": 30.0,
+        "length_m": 240.0,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.2438935,
+            13.0059039
+          ],
+          [
+            80.245,
+            13.0059039
+          ],
+          [
+            80.2461065,
+            13.0059039
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "R06",
+        "u": "N6",
+        "v": "N7",
+        "road_class": "secondary",
+        "name": "Canal Bank Rd (Sim)",
+        "speed_kmh": 30.0,
+        "length_m": 220.0,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.2461065,
+            13.0059039
+          ],
+          [
+            80.2471208,
+            13.0059039
+          ],
+          [
+            80.2481351,
+            13.0059039
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "R07",
+        "u": "N8",
+        "v": "N9",
+        "road_class": "secondary",
+        "name": "Gandhi Nagar 1st Ave (Sim)",
+        "speed_kmh": 35.0,
+        "length_m": 220.0,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.2418649,
+            13.0040961
+          ],
+          [
+            80.2428792,
+            13.0040961
+          ],
+          [
+            80.2438935,
+            13.0040961
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "R08",
+        "u": "N9",
+        "v": "N10",
+        "road_class": "residential",
+        "name": "Floodplain Cross St (Sim)",
+        "speed_kmh": 25.0,
+        "length_m": 240.0,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.2438935,
+            13.0040961
+          ],
+          [
+            80.245,
+            13.0040961
+          ],
+          [
+            80.2461065,
+            13.0040961
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "R09",
+        "u": "N10",
+        "v": "N11",
+        "road_class": "residential",
+        "name": "East Basin Lane (Sim)",
+        "speed_kmh": 25.0,
+        "length_m": 220.0,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.2461065,
+            13.0040961
+          ],
+          [
+            80.2471208,
+            13.0040961
+          ],
+          [
+            80.2481351,
+            13.0040961
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "R10",
+        "u": "N12",
+        "v": "N13",
+        "road_class": "primary",
+        "name": "South Relief Rd (Sim)",
+        "speed_kmh": 50.0,
+        "length_m": 220.0,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.2418649,
+            13.0022883
+          ],
+          [
+            80.2428792,
+            13.0022883
+          ],
+          [
+            80.2438935,
+            13.0022883
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "R11",
+        "u": "N13",
+        "v": "N14",
+        "road_class": "primary",
+        "name": "South Embankment Rd (Sim)",
+        "speed_kmh": 45.0,
+        "length_m": 240.0,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.2438935,
+            13.0022883
+          ],
+          [
+            80.245,
+            13.0022883
+          ],
+          [
+            80.2461065,
+            13.0022883
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "R12",
+        "u": "N14",
+        "v": "N15",
+        "road_class": "secondary",
+        "name": "Estuary Link Rd (Sim)",
+        "speed_kmh": 35.0,
+        "length_m": 220.0,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.2461065,
+            13.0022883
+          ],
+          [
+            80.2471208,
+            13.0022883
+          ],
+          [
+            80.2481351,
+            13.0022883
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "R13",
+        "u": "N0",
+        "v": "N4",
+        "road_class": "primary",
+        "name": "West Bypass North (Sim)",
+        "speed_kmh": 50.0,
+        "length_m": 200.0,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.2418649,
+            13.0077117
+          ],
+          [
+            80.2418649,
+            13.0068078
+          ],
+          [
+            80.2418649,
+            13.0059039
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "R14",
+        "u": "N4",
+        "v": "N8",
+        "road_class": "primary",
+        "name": "West Bypass Mid (Sim)",
+        "speed_kmh": 50.0,
+        "length_m": 200.0,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.2418649,
+            13.0059039
+          ],
+          [
+            80.2418649,
+            13.005
+          ],
+          [
+            80.2418649,
+            13.0040961
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "R15",
+        "u": "N8",
+        "v": "N12",
+        "road_class": "primary",
+        "name": "West Bypass South (Sim)",
+        "speed_kmh": 50.0,
+        "length_m": 200.0,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.2418649,
+            13.0040961
+          ],
+          [
+            80.2418649,
+            13.0031922
+          ],
+          [
+            80.2418649,
+            13.0022883
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "R16",
+        "u": "N1",
+        "v": "N5",
+        "road_class": "secondary",
+        "name": "Central West Ave N (Sim)",
+        "speed_kmh": 35.0,
+        "length_m": 200.0,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.2438935,
+            13.0077117
+          ],
+          [
+            80.2438935,
+            13.0068078
+          ],
+          [
+            80.2438935,
+            13.0059039
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "R17",
+        "u": "N5",
+        "v": "N9",
+        "road_class": "secondary",
+        "name": "Central West Ave M (Sim)",
+        "speed_kmh": 35.0,
+        "length_m": 200.0,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.2438935,
+            13.0059039
+          ],
+          [
+            80.2438935,
+            13.005
+          ],
+          [
+            80.2438935,
+            13.0040961
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "R18",
+        "u": "N9",
+        "v": "N13",
+        "road_class": "secondary",
+        "name": "Central West Ave S (Sim)",
+        "speed_kmh": 35.0,
+        "length_m": 200.0,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.2438935,
+            13.0040961
+          ],
+          [
+            80.2438935,
+            13.0031922
+          ],
+          [
+            80.2438935,
+            13.0022883
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "R19",
+        "u": "N2",
+        "v": "N6",
+        "road_class": "secondary",
+        "name": "Basin Spine North (Sim)",
+        "speed_kmh": 30.0,
+        "length_m": 200.0,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.2461065,
+            13.0077117
+          ],
+          [
+            80.2461065,
+            13.0068078
+          ],
+          [
+            80.2461065,
+            13.0059039
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "R20",
+        "u": "N6",
+        "v": "N10",
+        "road_class": "residential",
+        "name": "Basin Spine Mid (Sim)",
+        "speed_kmh": 25.0,
+        "length_m": 200.0,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.2461065,
+            13.0059039
+          ],
+          [
+            80.2461065,
+            13.005
+          ],
+          [
+            80.2461065,
+            13.0040961
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "R21",
+        "u": "N10",
+        "v": "N14",
+        "road_class": "secondary",
+        "name": "Basin Spine South (Sim)",
+        "speed_kmh": 30.0,
+        "length_m": 200.0,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.2461065,
+            13.0040961
+          ],
+          [
+            80.2461065,
+            13.0031922
+          ],
+          [
+            80.2461065,
+            13.0022883
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "R22",
+        "u": "N3",
+        "v": "N7",
+        "road_class": "secondary",
+        "name": "East Ridge North (Sim)",
+        "speed_kmh": 35.0,
+        "length_m": 200.0,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.2481351,
+            13.0077117
+          ],
+          [
+            80.2481351,
+            13.0068078
+          ],
+          [
+            80.2481351,
+            13.0059039
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "R23",
+        "u": "N7",
+        "v": "N11",
+        "road_class": "residential",
+        "name": "East Ridge Mid (Sim)",
+        "speed_kmh": 25.0,
+        "length_m": 200.0,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.2481351,
+            13.0059039
+          ],
+          [
+            80.2481351,
+            13.005
+          ],
+          [
+            80.2481351,
+            13.0040961
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "R24",
+        "u": "N11",
+        "v": "N15",
+        "road_class": "secondary",
+        "name": "East Ridge South (Sim)",
+        "speed_kmh": 35.0,
+        "length_m": 200.0,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            80.2481351,
+            13.0040961
+          ],
+          [
+            80.2481351,
+            13.0031922
+          ],
+          [
+            80.2481351,
+            13.0022883
+          ]
+        ]
+      }
+    }
+  ]
+}

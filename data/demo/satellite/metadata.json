@@ -1,0 +1,27 @@
+{
+  "provenance": "simulated",
+  "sensor": "Simulated Sentinel-1 C-band SAR (VV polarization)",
+  "before_timestamp_utc": "2025-11-28T00:32:00Z",
+  "after_timestamp_utc": "2025-12-01T00:32:00Z",
+  "crs": "EPSG:4326",
+  "units": "dB",
+  "band_meaning": "VV backscatter sigma0 in decibels; water exhibits low specular return (<-15 dB)",
+  "width_px": 160,
+  "height_px": 160,
+  "pixel_size_m": 5.0,
+  "bounds_lonlat": [
+    80.2413117,
+    13.0013843,
+    80.2486883,
+    13.0086157
+  ],
+  "origin_lat_deg": 13.005,
+  "origin_lon_deg": 80.245,
+  "local_bounds_m": [
+    -400.0,
+    -400.0,
+    400.0,
+    400.0
+  ],
+  "licence": "CC0-1.0 (synthetically generated for Floodline demo)"
+}

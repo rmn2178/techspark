@@ -1,0 +1,25 @@
+# Perception detector, tiling, NMS, tracker, and spatial deduplication config.
+detector:
+  input_size_px: [640, 640]
+  confidence_threshold: 0.35
+  nms_iou_threshold: 0.45
+  supported_classes:
+    - person
+    - vehicle
+    - building
+
+tiling:
+  enabled: true
+  tile_size_px: 320
+  overlap_ratio: 0.20
+
+tracker:
+  iou_match_threshold: 0.25
+  max_missed_frames: 5
+
+spatial_dedupe:
+  radius_m:
+    person: 6.0
+    vehicle: 8.0
+    building: 18.0
+    default: 8.0

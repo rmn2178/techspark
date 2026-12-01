@@ -1,0 +1,10 @@
+# SHA-256 checksum manifest for Floodline ONNX model weights.
+# Format: <64-hex-sha256>  <filename>
+#
+# Weights are intentionally not committed to git (see models/README.md).
+# Run `python3 scripts/fetch_model.py --url <WEIGHTS_URL> --output models/yolox_nano.onnx`
+# after verifying the upstream release digest for your chosen YOLOX-Nano export.
+#
+# Official Megvii YOLOX 0.1.1rc0 ONNX export (Apache-2.0):
+# Update the digest below if you export a custom opset or FP16/INT8 quantized graph.
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  demo_fixture_placeholder.onnx

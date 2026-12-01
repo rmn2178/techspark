@@ -1,0 +1,893 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "B01",
+        "building_type": "residential",
+        "floors": 3,
+        "footprint_m2": 704,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.2422706,
+              13.0069796
+            ],
+            [
+              80.2425657,
+              13.0069796
+            ],
+            [
+              80.2425657,
+              13.0071784
+            ],
+            [
+              80.2422706,
+              13.0071784
+            ],
+            [
+              80.2422706,
+              13.0069796
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "B02",
+        "building_type": "residential",
+        "floors": 2,
+        "footprint_m2": 672,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.2428423,
+              13.0064282
+            ],
+            [
+              80.2431005,
+              13.0064282
+            ],
+            [
+              80.2431005,
+              13.0066451
+            ],
+            [
+              80.2428423,
+              13.0066451
+            ],
+            [
+              80.2428423,
+              13.0064282
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "B03",
+        "building_type": "commercial",
+        "floors": 2,
+        "footprint_m2": 936,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.24216,
+              13.0052441
+            ],
+            [
+              80.2424919,
+              13.0052441
+            ],
+            [
+              80.2424919,
+              13.0054791
+            ],
+            [
+              80.24216,
+              13.0054791
+            ],
+            [
+              80.24216,
+              13.0052441
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "B04",
+        "building_type": "residential",
+        "floors": 2,
+        "footprint_m2": 660,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.2429253,
+              13.004539
+            ],
+            [
+              80.2432019,
+              13.004539
+            ],
+            [
+              80.2432019,
+              13.0047379
+            ],
+            [
+              80.2429253,
+              13.0047379
+            ],
+            [
+              80.2429253,
+              13.004539
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "B05",
+        "building_type": "residential",
+        "floors": 3,
+        "footprint_m2": 816,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.2423536,
+              13.0029933
+            ],
+            [
+              80.2426671,
+              13.0029933
+            ],
+            [
+              80.2426671,
+              13.0032103
+            ],
+            [
+              80.2423536,
+              13.0032103
+            ],
+            [
+              80.2423536,
+              13.0029933
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "B06",
+        "building_type": "residential",
+        "floors": 2,
+        "footprint_m2": 520,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.2431282,
+              13.0027402
+            ],
+            [
+              80.2433679,
+              13.0027402
+            ],
+            [
+              80.2433679,
+              13.002921
+            ],
+            [
+              80.2431282,
+              13.002921
+            ],
+            [
+              80.2431282,
+              13.0027402
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "B07",
+        "building_type": "residential",
+        "floors": 2,
+        "footprint_m2": 660,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.2442162,
+              13.0068892
+            ],
+            [
+              80.2444929,
+              13.0068892
+            ],
+            [
+              80.2444929,
+              13.007088
+            ],
+            [
+              80.2442162,
+              13.007088
+            ],
+            [
+              80.2442162,
+              13.0068892
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "B08",
+        "building_type": "school",
+        "floors": 2,
+        "footprint_m2": 672,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.2444099,
+              13.006157
+            ],
+            [
+              80.244668,
+              13.006157
+            ],
+            [
+              80.244668,
+              13.0063739
+            ],
+            [
+              80.2444099,
+              13.0063739
+            ],
+            [
+              80.2444099,
+              13.006157
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "B09",
+        "building_type": "residential",
+        "floors": 3,
+        "footprint_m2": 832,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.2442992,
+              13.0052441
+            ],
+            [
+              80.2445943,
+              13.0052441
+            ],
+            [
+              80.2445943,
+              13.0054791
+            ],
+            [
+              80.2442992,
+              13.0054791
+            ],
+            [
+              80.2442992,
+              13.0052441
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "B10",
+        "building_type": "residential",
+        "floors": 2,
+        "footprint_m2": 816,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.2444744,
+              13.0044396
+            ],
+            [
+              80.2447879,
+              13.0044396
+            ],
+            [
+              80.2447879,
+              13.0046565
+            ],
+            [
+              80.2444744,
+              13.0046565
+            ],
+            [
+              80.2444744,
+              13.0044396
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "B11",
+        "building_type": "commercial",
+        "floors": 1,
+        "footprint_m2": 616,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.2441793,
+              13.0034543
+            ],
+            [
+              80.2444375,
+              13.0034543
+            ],
+            [
+              80.2444375,
+              13.0036532
+            ],
+            [
+              80.2441793,
+              13.0036532
+            ],
+            [
+              80.2441793,
+              13.0034543
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "B12",
+        "building_type": "residential",
+        "floors": 2,
+        "footprint_m2": 600,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.2443545,
+              13.002695
+            ],
+            [
+              80.2446312,
+              13.002695
+            ],
+            [
+              80.2446312,
+              13.0028758
+            ],
+            [
+              80.2443545,
+              13.0028758
+            ],
+            [
+              80.2443545,
+              13.002695
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "B13",
+        "building_type": "residential",
+        "floors": 2,
+        "footprint_m2": 720,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.2453688,
+              13.006383
+            ],
+            [
+              80.2456455,
+              13.006383
+            ],
+            [
+              80.2456455,
+              13.0065999
+            ],
+            [
+              80.2453688,
+              13.0065999
+            ],
+            [
+              80.2453688,
+              13.006383
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "B14",
+        "building_type": "clinic",
+        "floors": 2,
+        "footprint_m2": 936,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.2455256,
+              13.0055152
+            ],
+            [
+              80.2458575,
+              13.0055152
+            ],
+            [
+              80.2458575,
+              13.0057502
+            ],
+            [
+              80.2455256,
+              13.0057502
+            ],
+            [
+              80.2455256,
+              13.0055152
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "B15",
+        "building_type": "residential",
+        "floors": 3,
+        "footprint_m2": 768,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.2452674,
+              13.0047107
+            ],
+            [
+              80.2455625,
+              13.0047107
+            ],
+            [
+              80.2455625,
+              13.0049277
+            ],
+            [
+              80.2452674,
+              13.0049277
+            ],
+            [
+              80.2452674,
+              13.0047107
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "B16",
+        "building_type": "residential",
+        "floors": 2,
+        "footprint_m2": 660,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.2456916,
+              13.004087
+            ],
+            [
+              80.2459682,
+              13.004087
+            ],
+            [
+              80.2459682,
+              13.0042859
+            ],
+            [
+              80.2456916,
+              13.0042859
+            ],
+            [
+              80.2456916,
+              13.004087
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "B17",
+        "building_type": "residential",
+        "floors": 2,
+        "footprint_m2": 816,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.2462725,
+              13.0062022
+            ],
+            [
+              80.246586,
+              13.0062022
+            ],
+            [
+              80.246586,
+              13.0064191
+            ],
+            [
+              80.2462725,
+              13.0064191
+            ],
+            [
+              80.2462725,
+              13.0062022
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "B18",
+        "building_type": "shelter",
+        "floors": 2,
+        "footprint_m2": 1064,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.2464385,
+              13.005235
+            ],
+            [
+              80.2467888,
+              13.005235
+            ],
+            [
+              80.2467888,
+              13.0054881
+            ],
+            [
+              80.2464385,
+              13.0054881
+            ],
+            [
+              80.2464385,
+              13.005235
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "B19",
+        "building_type": "residential",
+        "floors": 2,
+        "footprint_m2": 660,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.246337,
+              13.0044034
+            ],
+            [
+              80.2466136,
+              13.0044034
+            ],
+            [
+              80.2466136,
+              13.0046023
+            ],
+            [
+              80.246337,
+              13.0046023
+            ],
+            [
+              80.246337,
+              13.0044034
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "B20",
+        "building_type": "residential",
+        "floors": 2,
+        "footprint_m2": 768,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.2461895,
+              13.0033097
+            ],
+            [
+              80.2464846,
+              13.0033097
+            ],
+            [
+              80.2464846,
+              13.0035266
+            ],
+            [
+              80.2461895,
+              13.0035266
+            ],
+            [
+              80.2461895,
+              13.0033097
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "B21",
+        "building_type": "residential",
+        "floors": 2,
+        "footprint_m2": 660,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.2473052,
+              13.0065276
+            ],
+            [
+              80.2475818,
+              13.0065276
+            ],
+            [
+              80.2475818,
+              13.0067265
+            ],
+            [
+              80.2473052,
+              13.0067265
+            ],
+            [
+              80.2473052,
+              13.0065276
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "B22",
+        "building_type": "residential",
+        "floors": 3,
+        "footprint_m2": 884,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.2474251,
+              13.0054248
+            ],
+            [
+              80.2477386,
+              13.0054248
+            ],
+            [
+              80.2477386,
+              13.0056599
+            ],
+            [
+              80.2474251,
+              13.0056599
+            ],
+            [
+              80.2474251,
+              13.0054248
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "B23",
+        "building_type": "commercial",
+        "floors": 2,
+        "footprint_m2": 720,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.247213,
+              13.0044848
+            ],
+            [
+              80.2474896,
+              13.0044848
+            ],
+            [
+              80.2474896,
+              13.0047017
+            ],
+            [
+              80.247213,
+              13.0047017
+            ],
+            [
+              80.247213,
+              13.0044848
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "B24",
+        "building_type": "residential",
+        "floors": 2,
+        "footprint_m2": 704,
+        "provenance": "simulated"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.2473421,
+              13.0030024
+            ],
+            [
+              80.2476372,
+              13.0030024
+            ],
+            [
+              80.2476372,
+              13.0032012
+            ],
+            [
+              80.2473421,
+              13.0032012
+            ],
+            [
+              80.2473421,
+              13.0030024
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

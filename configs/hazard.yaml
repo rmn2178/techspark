@@ -1,0 +1,14 @@
+# Flood mask and inundation exposure thresholds.
+sar:
+  speckle_kernel_px: 3
+  water_threshold_db: -15.0
+  change_threshold_db: -3.0
+  use_otsu: false
+
+building_severity_fraction:
+  minor_min: 0.05
+  major_min: 0.30
+  inundated_min: 0.65
+
+road_blocking:
+  flooded_length_fraction_threshold: 0.15

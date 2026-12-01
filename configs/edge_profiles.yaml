@@ -1,0 +1,17 @@
+# Edge execution profiles.
+# Jetson profile is designed for embedded GPUs and is NOT tested on hardware.
+profiles:
+  cpu:
+    description: "Host CPU profile for development and Cloud Run fallback"
+    providers: ["CPUExecutionProvider"]
+    frame_stride: 2
+    max_width_px: 640
+    precision: "FP32"
+    tested_on_device: true
+  jetson:
+    description: "Embedded GPU profile (TensorRT/CUDA) — UNTESTED ON DEVICE"
+    providers: ["TensorrtExecutionProvider", "CUDAExecutionProvider", "CPUExecutionProvider"]
+    frame_stride: 1
+    max_width_px: 640
+    precision: "FP16"
+    tested_on_device: false

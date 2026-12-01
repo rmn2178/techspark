@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Floodline — Field Operations Console</title>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/print.css" media="print">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="app-shell">
+    <header class="mission-strip" role="banner">
+      <div class="mission-brand">
+        <span class="brand-mark">Floodline</span>
+        <div class="mission-meta" aria-label="Mission metadata">
+          <span class="mono" id="meta-mission-id">MISSION: --</span>
+          <span id="meta-area-name">Loading sector...</span>
+          <span class="mono muted" id="meta-timestamps">SAT: -- / --</span>
+          <span class="badge badge-simulated" id="meta-provenance">SIMULATED</span>
+          <span class="badge" id="meta-backend">BACKEND: --</span>
+          <span class="badge" id="meta-status" role="status" aria-live="polite">IDLE</span>
+        </div>
+      </div>
+
+      <div class="mission-controls no-print">
+        <button type="button" class="btn btn-primary" id="btn-run-demo">Run demo mission</button>
+        <button type="button" class="btn btn-compact" id="btn-theme-toggle" aria-pressed="false">Night ops</button>
+        <button type="button" class="btn btn-compact" id="btn-kbd-help" aria-haspopup="dialog" title="Keyboard shortcuts (?)">Keys (?)</button>
+      </div>
+    </header>
+
+    <div class="workspace-body">
+      <aside class="left-rail no-print" aria-label="Console navigation and map layers">
+        <nav class="rail-section" aria-label="Primary views">
+          <div class="rail-heading">Views</div>
+          <ul class="nav-list" id="primary-nav">
+            <li><a class="nav-link" href="#console" data-route="console" aria-current="page">Console</a></li>
+            <li><a class="nav-link" href="#video" data-route="video">Video</a></li>
+            <li><a class="nav-link" href="#ledger" data-route="ledger">Agent ledger</a></li>
+            <li><a class="nav-link" href="#plan" data-route="plan">Plan</a></li>
+            <li><a class="nav-link" href="#accuracy" data-route="accuracy">Accuracy</a></li>
+            <li><a class="nav-link" href="#exports" data-route="exports">Data and exports</a></li>
+            <li><a class="nav-link" href="#sitrep" data-route="sitrep">SITREP (Print)</a></li>
+          </ul>
+        </nav>
+
+        <section class="rail-section" aria-label="Map layer legend and toggles">
+          <div class="rail-heading">Map Layers</div>
+          <ul class="legend-list" id="layer-toggles">
+            <li>
+              <label class="legend-item">
+                <input type="checkbox" data-layer="flood" checked>
+                <svg class="legend-swatch" viewBox="0 0 18 14" aria-hidden="true">
+                  <rect x="1" y="1" width="16" height="12" fill="var(--water-fill)" fill-opacity="0.25" stroke="var(--water)" stroke-width="1.5"/>
+                  <line x1="2" y1="12" x2="12" y2="2" stroke="var(--water)" stroke-width="1.2"/>
+                  <line x1="8" y1="12" x2="16" y2="4" stroke="var(--water)" stroke-width="1.2"/>
+                </svg>
+                <span>Flood polygons</span>
+              </label>
+            </li>
+            <li>
+              <label class="legend-item">
+                <input type="checkbox" data-layer="buildings" checked>
+                <svg class="legend-swatch" viewBox="0 0 18 14" aria-hidden="true">
+                  <rect x="2" y="2" width="6" height="10" fill="var(--sev-minor)" stroke="var(--ink)" stroke-width="1"/>
+                  <rect x="10" y="2" width="6" height="10" fill="var(--sev-inundated)" stroke="var(--ink)" stroke-width="1"/>
+                </svg>
+                <span>Buildings (severity)</span>
+              </label>
+            </li>
+            <li>
+              <label class="legend-item">
+                <input type="checkbox" data-layer="roads" checked>
+                <svg class="legend-swatch" viewBox="0 0 18 14" aria-hidden="true">
+                  <line x1="1" y1="4" x2="17" y2="4" stroke="var(--road-open)" stroke-width="2"/>
+                  <line x1="1" y1="10" x2="17" y2="10" stroke="var(--road-blocked)" stroke-width="2" stroke-dasharray="4 2"/>
+                </svg>
+                <span>Roads (open / blocked)</span>
+              </label>
+            </li>
+            <li>
+              <label class="legend-item">
+                <input type="checkbox" data-layer="facilities" checked>
+                <svg class="legend-swatch" viewBox="0 0 18 14" aria-hidden="true">
+                  <polygon points="9,1 15,7 9,13 3,7" fill="var(--facility)" stroke="var(--ink)" stroke-width="1"/>
+                </svg>
+                <span>Critical facilities</span>
+              </label>
+            </li>
+            <li>
+              <label class="legend-item">
+                <input type="checkbox" data-layer="detections" checked>
+                <svg class="legend-swatch" viewBox="0 0 18 14" aria-hidden="true">
+                  <circle cx="5" cy="7" r="3.5" fill="var(--signal)" stroke="var(--ink)" stroke-width="1"/>
+                  <rect x="11" y="3.5" width="6" height="6" fill="var(--warn)" stroke="var(--ink)" stroke-width="1"/>
+                </svg>
+                <span>Detections (UAV)</span>
+              </label>
+            </li>
+            <li>
+              <label class="legend-item">
+                <input type="checkbox" data-layer="zones" checked>
+                <svg class="legend-swatch" viewBox="0 0 18 14" aria-hidden="true">
+                  <circle cx="9" cy="7" r="5.5" fill="none" stroke="var(--signal)" stroke-width="1.6" stroke-dasharray="3 2"/>
+                </svg>
+                <span>Priority zones</span>
+              </label>
+            </li>
+            <li>
+              <label class="legend-item">
+                <input type="checkbox" data-layer="routes" checked>
+                <svg class="legend-swatch" viewBox="0 0 18 14" aria-hidden="true">
+                  <line x1="1" y1="7" x2="17" y2="7" stroke="var(--route-active)" stroke-width="2.5"/>
+                </svg>
+                <span>Response routes</span>
+              </label>
+            </li>
+          </ul>
+        </section>
+
+        <section class="rail-section" aria-label="Symbology key">
+          <div class="rail-heading">Symbology</div>
+          <div class="label-caps">Classes</div>
+          <p class="muted">Circle: person | Square: vehicle | Hexagon: building</p>
+          <div class="label-caps">Exposure</div>
+          <p class="muted">
+            <span class="sev-tag sev-none">None</span> ·
+            <span class="sev-tag sev-minor">Minor</span> ·
+            <span class="sev-tag sev-major">Major</span> ·
+            <span class="sev-tag sev-inundated">Inundated</span>
+          </p>
+          <div class="label-caps">Cartography</div>
+          <p class="muted mono">WGS84 / Local ENU. Bundled vectors only (no external tiles).</p>
+        </section>
+      </aside>
+
+      <main id="main-content" class="main-content" tabindex="-1">
+        <div id="view-root">
+          <p class="muted">Initialising field-operations console...</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="sr-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <dialog id="kbd-dialog" class="help-dialog" aria-labelledby="kbd-dialog-title">
+    <div class="panel-header">
+      <h2 id="kbd-dialog-title">Keyboard Shortcuts</h2>
+      <button type="button" class="btn btn-compact" id="btn-kbd-close">Close</button>
+    </div>
+    <div class="panel-body">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Key</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><kbd>J</kbd></td><td>Select next priority zone</td></tr>
+            <tr><td><kbd>K</kbd></td><td>Select previous priority zone</td></tr>
+            <tr><td><kbd>Space</kbd></td><td>Play or pause UAV video (Video view)</td></tr>
+            <tr><td><kbd>[</kbd> / <kbd>]</kbd></td><td>Scrub UAV video backward / forward 2 seconds</td></tr>
+            <tr><td><kbd>+</kbd> / <kbd>-</kbd> / <kbd>0</kbd></td><td>Zoom in, zoom out, or reset focused map</td></tr>
+            <tr><td><kbd>?</kbd></td><td>Open or close this keyboard shortcut reference</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">Shortcuts are disabled while typing in text or number fields.</p>
+    </div>
+  </dialog>
+
+  <script src="map.js" defer></script>
+  <script src="charts.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
